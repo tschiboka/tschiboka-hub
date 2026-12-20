@@ -63,6 +63,23 @@ describe('Regexp.ObjectId', () => {
     })
 })
 
+describe('Regexp.Slug', () => {
+    it.each(['xmas2025', 'beta-feature', 'first-feature', 'a', 'a-1-b'])(
+        'should match %s',
+        (value) => expect(Regexp.Slug.test(value)).toBe(true),
+    )
+
+    it.each([
+        'Beta-feature',
+        'beta feature',
+        'beta_feature',
+        '-beta',
+        'beta-',
+        'beta--feature',
+        '',
+    ])('should reject %p', (value) => expect(Regexp.Slug.test(value)).toBe(false))
+})
+
 describe('Regexp.exactWord', () => {
     it('should match the exact word case-insensitively', () => {
         expect(Regexp.exactWord('push').test('push')).toBe(true)

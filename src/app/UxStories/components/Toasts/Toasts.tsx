@@ -1,5 +1,6 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { useState } from 'react'
+import { BiChevronDown, BiChevronUp } from 'react-icons/bi'
 import {
     Button,
     Code,
@@ -11,6 +12,7 @@ import {
     Stack,
     Table,
     Toast,
+    ToastConstants,
 } from '@common-ux'
 import { Notifications } from '@shared-context'
 import { Screen } from '@shared-components/Screen/Screen'
@@ -108,12 +110,13 @@ export const Toasts = ({ path }: ToastsProps) => {
                     <Code language="tsx" content={ToastsCode.Variants.all} />
                 </Section>
                 <Section>
-                    <Heading as="h3">Kind and status</Heading>
+                    <Heading as="h3">Status and kind</Heading>
                     <Paragraph>
-                        <CodeText>kind</CodeText> names what failed, in the one category colour
-                        every kind pill wears; <CodeText>status</CodeText> carries the answer as the
-                        server worded it, in the variant&apos;s colour. Either, both or neither may
-                        be given.
+                        <CodeText>status</CodeText> carries the answer as the server worded it and
+                        is drawn as one pill — code, dash, text — coloured by its class: 2xx
+                        success, 3xx accent, most 4xx warning, 403, 405, 416–418 and 5xx error.
+                        <CodeText>kind</CodeText> names what failed only when no status came back; a
+                        status pill hides it. Either, both or neither may be given.
                     </Paragraph>
                     <Stack.Horizontal gap="16" wrap style={{ alignItems: 'flex-start' }}>
                         {ToastsData.pillCases.map((pill) => (
@@ -172,9 +175,10 @@ export const Toasts = ({ path }: ToastsProps) => {
                 <Section>
                     <Heading as="h3">Detail</Heading>
                     <Paragraph>
-                        <CodeText>detail</CodeText> carries the answer itself. Given an{' '}
-                        <CodeText>onToggle</CodeText> it arrives open and folds away behind a link;
-                        given none, there is nothing to open with and it is always shown.
+                        <CodeText>detail</CodeText> carries the answer itself, shown while{' '}
+                        <CodeText>isExpanded</CodeText> is true. The button that flips it is an
+                        ordinary <CodeText>actions</CodeText> entry, which the queue adds by
+                        default.
                     </Paragraph>
                     <Stack.Horizontal gap="16" wrap style={{ alignItems: 'flex-start' }}>
                         <Toast.Item
@@ -183,14 +187,25 @@ export const Toasts = ({ path }: ToastsProps) => {
                             variant="error"
                             kind="SERVER"
                             status="500 Internal Server Error"
-                            detail='CastError: Cast to ObjectId failed for value "home" at path "_id"'
+                            detail={ToastsData.detailJson}
                             isExpanded={isDetailOpen}
-                            onToggle={() => setIsDetailOpen((current) => !current)}
+                            actions={
+                                <Button
+                                    size="sm"
+                                    variant="secondary"
+                                    onClick={() => setIsDetailOpen((current) => !current)}
+                                >
+                                    {isDetailOpen
+                                        ? ToastConstants.labels.collapse
+                                        : ToastConstants.labels.expand}
+                                    {isDetailOpen ? <BiChevronUp /> : <BiChevronDown />}
+                                </Button>
+                            }
                         />
                         <Toast.Item
                             title="Always open"
                             message="Failed to load home."
-                            detail='CastError: Cast to ObjectId failed for value "home" at path "_id"'
+                            detail={ToastsData.detailJson}
                         />
                     </Stack.Horizontal>
                     <Code language="tsx" content={ToastsCode.Detail.collapsible} />

@@ -1,0 +1,29 @@
+﻿form input[type='radio'] + label {
+    position: static;
+    padding: 0;
+    background-color: transparent;
+    font-size: var(--font-sm);
+    border: none;
+}
+/* Radio buttons */
+form input[type='radio'] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 1.3rem;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    min-height: 1.3rem;
+    background-color: transparent;
+    border: 2px solid var(--form-border);
+    border-radius: 100%;
+    padding: 5px;
+    cursor: pointer;
+}
+
+form input[type='radio']:checked {
+    background-color: var(--form-selected-bg);
+    position: relative;
+    border: 2px solid var(--form-selected-border);
+    box-shadow: none;
+}

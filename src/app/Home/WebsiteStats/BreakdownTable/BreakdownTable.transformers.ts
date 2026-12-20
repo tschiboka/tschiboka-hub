@@ -22,7 +22,7 @@ const toSortBy = (column: string) => (isKeyOf(column, SORTABLE) ? column : undef
  * @param state - the table's own params.
  * @returns the query it sends.
  */
-const Get = (state: BreakdownParamsInput): GetActivityFeedQuery => ({
+const toGet = (state: BreakdownParamsInput): GetActivityFeedQuery => ({
     path: state.filters.path,
     type: state.filters.type,
     dateFrom: state.filters.dateFrom,
@@ -33,9 +33,6 @@ const Get = (state: BreakdownParamsInput): GetActivityFeedQuery => ({
     pageSize: String(state.pagination.pageSize),
 })
 
-export const BreakdownTableTransformers = Transformer.Client<
-    BreakdownParamsInput,
-    GetActivityFeedQuery
->({
-    Get,
+export const BreakdownTableTransformers = Transformer.Create({
+    Request: { toGet },
 })

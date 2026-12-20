@@ -1,0 +1,42 @@
+﻿.wrapped-component textarea {
+    width: 100%;
+    padding: 10px 10px;
+    background-color: var(--form-bg);
+    color: var(--form-text);
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    border: 2px solid var(--form-border);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--input-shadow);
+    resize: none;
+}
+
+.wrapped-component textarea::placeholder {
+    color: var(--form-placeholder);
+    font-weight: normal;
+    opacity: 1;
+}
+
+.wrapped-component textarea:focus {
+    background-color: var(--form-bg-active);
+    border-color: var(--form-border-focus);
+    outline: none;
+}
+
+.wrapped-textarea .textarea__info {
+    position: absolute;
+    bottom: 0;
+    right: 2rem;
+    padding: 0 0.4rem;
+    background-color: var(--form-label-bg);
+    border-left: var(--panel-border);
+    border-right: var(--panel-border);
+    font-size: var(--font-2xs);
+    font-variant: small-caps;
+    color: var(--form-placeholder);
+}
+
+.wrapped-textarea .textarea__info .highlight {
+    color: var(--form-text);
+    font-weight: bolder;
+}

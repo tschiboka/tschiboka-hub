@@ -46,6 +46,9 @@ const outsideBands = {
     'a repeated feature name': valid
         .setValue('enabledFeatures', ['same-feature', 'same-feature'])
         .build(),
+    'a feature name outside the slug alphabet': valid
+        .setValue('enabledFeatures', ['Feature Name'])
+        .build(),
 }
 
 export const SettingsMocks = { valid, heartbeatEdges, outsideBands }

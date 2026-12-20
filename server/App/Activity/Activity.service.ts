@@ -1,4 +1,4 @@
-﻿import { DateTime, Paging } from '@common-utils'
+import { DateTime, Paging } from '@common-utils'
 import { ActivityRepository } from './Activity.repository'
 import { ActivityTransformers } from './Activity.transformers'
 import { ActivityConstants } from './Activity.constants'
@@ -33,28 +33,28 @@ export const ActivityService = {
         if (!type || type === 'visit')
             queries.push(
                 ActivityRepository.findVisits(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.toVisitEvent),
+                    docs.map(ActivityTransformers.Resource.toVisitEvent),
                 ),
             )
 
         if (!type || type === 'like')
             queries.push(
                 ActivityRepository.findLikes(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.toLikeEvent),
+                    docs.map(ActivityTransformers.Resource.toLikeEvent),
                 ),
             )
 
         if (!type || type === 'message')
             queries.push(
                 ActivityRepository.findMessages(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.toMessageEvent),
+                    docs.map(ActivityTransformers.Resource.toMessageEvent),
                 ),
             )
 
         if (!type || type === 'error')
             queries.push(
                 ActivityRepository.findLogs(pathFilter).then((docs) =>
-                    docs.map(ActivityTransformers.toErrorEvent),
+                    docs.map(ActivityTransformers.Resource.toErrorEvent),
                 ),
             )
 

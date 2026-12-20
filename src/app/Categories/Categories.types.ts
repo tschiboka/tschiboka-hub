@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import type { PostCategoryPayload } from '@api/app'
-import type { SearchInputOption } from '@common-ux/Form/SearchInput.types'
+import type { SearchInputOption } from '@common-ux'
 import type { Dictionary } from '@common-utils'
 
 /** What a category submit is handed: the parents it may point at and the call it fires. */

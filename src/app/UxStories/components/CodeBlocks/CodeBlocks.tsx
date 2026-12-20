@@ -1,5 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
-import { Code, CodeText, Heading, Main, Paragraph, Section } from '@common-ux'
+import { Code, CodeText, Heading, Main, Paragraph, Pre, Section } from '@common-ux'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { CodeBlocksCode } from './CodeBlocks.code'
@@ -27,10 +27,37 @@ export const CodeBlocks = ({ path }: CodeBlocksProps) => (
             <StoryNav />
             <Heading as="h1">Code</Heading>
             <Paragraph>
-                The <CodeText>Code</CodeText> component renders syntax-highlighted code blocks using
-                a custom dark theme. It supports multiple languages, an optional file name header,
-                and a one-click copy-to-clipboard button.
+                The <CodeText>Code</CodeText> component renders syntax-highlighted code blocks: a
+                header carrying the file name, the language and a one-click copy button, over a{' '}
+                <CodeText>Pre</CodeText> that holds the code itself.
             </Paragraph>
+            <Section>
+                <Heading as="h2" id="pre">
+                    Pre
+                </Heading>
+                <Paragraph>
+                    <CodeText>Pre</CodeText> is the code itself — no header, no copy button. It
+                    takes <CodeText>content</CodeText> and <CodeText>language</CodeText>, draws at
+                    one of four sizes, and lets <CodeText>isHighlighted</CodeText> decide whether
+                    the syntax theme colours it or it stays plain text.
+                </Paragraph>
+                <Heading as="h3">Highlighted</Heading>
+                <Pre language="tsx" content="const x = 42" />
+                <Code language="tsx" content={CodeBlocksCode.Pre.highlighted} />
+                <Heading as="h3">Plain</Heading>
+                <Pre language="json" content={CodeBlocksCode.jsonExample} isHighlighted={false} />
+                <Code language="tsx" content={CodeBlocksCode.Pre.plain} />
+                <Heading as="h3">Sizes</Heading>
+                <Paragraph>
+                    <CodeText>xs</CodeText>, <CodeText>sm</CodeText>, <CodeText>md</CodeText> and{' '}
+                    <CodeText>lg</CodeText>; <CodeText>md</CodeText> is the default.
+                </Paragraph>
+                <Pre language="json" content='{ "size": "xs" }' size="xs" />
+                <Pre language="json" content='{ "size": "sm" }' size="sm" />
+                <Pre language="json" content='{ "size": "md" }' size="md" />
+                <Pre language="json" content='{ "size": "lg" }' size="lg" />
+                <Code language="tsx" content={CodeBlocksCode.Pre.sizes} />
+            </Section>
             <Section>
                 <Heading as="h2" id="basic-usage">
                     Basic Usage
@@ -88,8 +115,8 @@ export const CodeBlocks = ({ path }: CodeBlocksProps) => (
                     Copy to Clipboard
                 </Heading>
                 <Paragraph>
-                    Click the save icon in the top-right corner of any code block to copy its
-                    content to the clipboard. A brief "Copied" confirmation appears in the header.
+                    Click the copy button in the top-right corner of any code block to copy its
+                    content to the clipboard. The icon turns to a tick for a moment to confirm it.
                 </Paragraph>
                 <Code
                     fileName="clipboard-demo.ts"
@@ -128,6 +155,18 @@ export const CodeBlocks = ({ path }: CodeBlocksProps) => (
                 />
                 <Code language="tsx" content={CodeBlocksCode.CustomStyling.className} />
                 <Code language="tsx" content={CodeBlocksCode.CustomStyling.style} />
+            </Section>
+            <Section>
+                <Heading as="h2" id="composition">
+                    How Code is built
+                </Heading>
+                <Paragraph>
+                    <CodeText>Code</CodeText> adds only the frame: the header with the file name,
+                    the language and the copy button, then a <CodeText>Pre</CodeText> beneath it —
+                    handed the same <CodeText>content</CodeText>, <CodeText>language</CodeText>,{' '}
+                    <CodeText>isHighlighted</CodeText> and <CodeText>size</CodeText>.
+                </Paragraph>
+                <Code language="tsx" content={CodeBlocksCode.Composition.code} />
             </Section>
         </Main>
     </Screen>

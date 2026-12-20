@@ -124,6 +124,7 @@ describe('ClientMessage.Network', () =>
         ['Offline', 'You appear to be offline'],
         ['Timeout', 'The request timed out'],
         ['Generic', 'Something went wrong'],
+        ['Invalid', 'Please check the details and try again'],
         ['TryAgain', 'Please try again'],
         ['TryAgainLater', 'Please try again later'],
         ['SessionExpired', 'Your session has expired'],

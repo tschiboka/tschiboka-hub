@@ -1,0 +1,84 @@
+/* FieldArray */
+.field-array {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.field-array__label {
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    color: var(--form-label-text);
+}
+
+.field-array__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.field-array__input {
+    flex: 1;
+    min-width: 0;
+    border: 2px solid var(--form-border);
+}
+
+/* Same box as the input beside it, so the two read as one control pair. */
+.field-array__remove,
+.field-array__add {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    font-size: var(--font-md);
+    color: var(--form-action);
+    background-color: var(--form-bg);
+    border: 2px solid var(--form-border);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--input-shadow);
+    cursor: pointer;
+}
+
+.field-array__remove {
+    color: var(--form-action-error);
+}
+
+.field-array__add:hover {
+    color: var(--form-action-hover);
+    border-color: var(--form-border-focus);
+}
+
+/* Hovering a dead + only lifts the grey, it never turns accent. */
+.field-array__add:disabled:hover {
+    border-color: var(--black-3);
+}
+
+.field-array__remove:hover {
+    color: var(--form-action-error-hover);
+    border-color: var(--form-error-border);
+}
+
+.field-array__remove:focus-visible,
+.field-array__add:focus-visible {
+    outline: 2px solid var(--form-focus-ring);
+    outline-offset: 2px;
+}
+
+.field-array__remove:disabled,
+.field-array__add:disabled {
+    color: var(--form-action-disabled);
+    cursor: not-allowed;
+}
+
+.field-array__remove:disabled {
+    color: var(--form-action-error-disabled);
+}
+
+.field-array .error-msg {
+    margin-top: 0;
+}

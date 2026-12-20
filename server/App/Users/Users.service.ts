@@ -101,7 +101,7 @@ export const UsersService = {
 
         const user = UsersRepository.create(activeUser)
         await UsersRepository.save(user)
-        return { token: UsersTransformers.toTokenResource(token) }
+        return { token: UsersTransformers.Resource.toToken(token) }
     },
     /** Logs a user in, returning an auth token, the user and current settings. */
     login: async (input: PostLoginPayload): Promise<PostLoginResponse> => {

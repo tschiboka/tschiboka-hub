@@ -2,6 +2,7 @@ import { render } from '@testing-library/react'
 import { Toast } from '../index'
 import { Test } from '../../Test'
 import type { ReactNode } from 'react'
+import type { VoidFunction } from '@common-utils/Generics'
 import type { ToastProps } from '../Toast.types'
 
 /** Renders one toast and hands back the accessor that reads it. */
@@ -11,6 +12,7 @@ const renderToast = (props: ToastProps) => {
 }
 
 /** Renders a stack around the toasts it is given, and hands the render back. */
-const renderStack = (children: ReactNode) => render(<Toast.Stack>{children}</Toast.Stack>)
+const renderStack = (children: ReactNode, onDismissAll?: VoidFunction) =>
+    render(<Toast.Stack onDismissAll={onDismissAll}>{children}</Toast.Stack>)
 
 export const ToastTestUtils = { renderToast, renderStack }

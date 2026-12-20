@@ -43,6 +43,7 @@ export const NoAdHocFileSuffixConstants = {
         'states',
         'storage',
         'styles',
+        'theme',
         'transformers',
         'types',
         'utils',

@@ -1,6 +1,6 @@
 .Pill {
     display: inline-block;
-    padding: var(--space-4) var(--space-12);
+    padding: var(--space-2) var(--space-8);
     border-radius: 5px;
     font-size: var(--font-xs);
     font-weight: bold;

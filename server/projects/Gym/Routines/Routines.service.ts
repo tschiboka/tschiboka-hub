@@ -1,8 +1,9 @@
 ﻿import mongoose from 'mongoose'
-import { Transformer, Server, isValidObjectId } from '@common-utils'
+import { Server, isValidObjectId } from '@common-utils'
 import { RoutinesRepository } from './Routines.repository'
 import { RoutinesPermissions } from './Routines.permissions'
 import { RoutinesSchema } from './Routines.schema'
+import { RoutinesTransformers } from './Routines.transformers'
 import type {
     GymRoutineResource,
     PatchGymRoutinePayload,
@@ -16,7 +17,7 @@ export const RoutinesService = {
     /** Lists the requesting user's own routines plus any system routines. */
     listVisibleTo: async (user: CurrentUser): Promise<GymRoutineResource[]> => {
         const routines = await RoutinesRepository.findVisibleTo(user._id)
-        return routines.map(Transformer.Api.toApiResource<GymRoutineResource>)
+        return routines.map(RoutinesTransformers.Resource.toRoutine)
     },
     /** Creates a user-owned routine from validated input. */
     create: async (
@@ -41,7 +42,7 @@ export const RoutinesService = {
         })
         await RoutinesRepository.save(routine)
 
-        return Transformer.Api.toApiResource<GymRoutineResource>(routine)
+        return RoutinesTransformers.Resource.toRoutine(routine)
     },
     /** Updates a routine the user is allowed to modify. */
     update: async (
@@ -64,7 +65,7 @@ export const RoutinesService = {
         routine.set(patch)
         await RoutinesRepository.save(routine)
 
-        return Transformer.Api.toApiResource<GymRoutineResource>(routine)
+        return RoutinesTransformers.Resource.toRoutine(routine)
     },
     /** Deletes a routine the user is allowed to modify. */
     remove: async (id: string, user: CurrentUser): Promise<void> => {

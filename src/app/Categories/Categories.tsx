@@ -28,7 +28,7 @@ type CategoriesProps = { path: string }
 export const Categories = ({ path }: CategoriesProps) => {
     const [showParentInput, setShowParentInput] = useState(false)
     const { data: categories, ...categoriesGetRequest } = CategoriesQueries.useGet()
-    const parentOptions = CategoriesTransformers.fromApi(categories?.data || [])
+    const parentOptions = CategoriesTransformers.View.toOptions(categories?.data || [])
 
     const { control, setValue, handleSubmit, reset, resetField } = useForm<CategoryFormData>({
         defaultValues: CategoriesDefaults,

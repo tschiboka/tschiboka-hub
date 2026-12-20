@@ -1,0 +1,51 @@
+﻿/* Checkbox */
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    /* A text input is 2rem tall, but its 20px vertical padding and 2px border win out at 44px. */
+    min-height: 2.75rem;
+}
+
+.checkbox-field .error-msg {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+.checkbox-field .info-note {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+.checkbox-field label {
+    position: static;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    color: var(--form-label-text);
+    cursor: pointer;
+}
+
+form input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 1.5rem;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    min-height: 1.5rem;
+    background-color: transparent;
+    border: 2px solid var(--form-border);
+    border-radius: 6px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+form input[type='checkbox']:checked {
+    background-color: var(--form-selected-bg);
+    border: 2px solid var(--form-selected-border);
+    box-shadow: none;
+}

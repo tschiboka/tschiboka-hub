@@ -8,7 +8,7 @@ export class InputAccessor extends Accessor {
         return {
             ...super.Get,
             value: () => (this.element as HTMLInputElement).value,
-            isDisabled: () => (this.element as HTMLInputElement).disabled,
+            isDisabled: () => (this.element as HTMLInputElement).matches(':disabled'),
             type: () => (this.element as HTMLInputElement).type,
             autoComplete: () => (this.element as HTMLInputElement).autocomplete,
             errorMsg: (): Nullable<HTMLElement> => {

@@ -23,6 +23,11 @@ const getFailureKind = (error: unknown): ApiFailure => {
     if (!error.response) return 'network'
     if (error.response.status === HttpStatus.UNAUTHORIZED) return 'unauthorized'
     if (error.response.status === HttpStatus.FORBIDDEN) return 'forbidden'
+    if (
+        error.response.status === HttpStatus.BAD_REQUEST ||
+        error.response.status === HttpStatus.UNPROCESSABLE_ENTITY
+    )
+        return 'invalid'
     if (error.response.status >= HttpStatus.INTERNAL_SERVER_ERROR) return 'server'
     return 'other'
 }

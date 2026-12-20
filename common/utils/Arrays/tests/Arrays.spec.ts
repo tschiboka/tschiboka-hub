@@ -342,3 +342,80 @@ describe('Arrays.chunk', () => {
     it('should throw a RangeError mentioning the offending size', () =>
         expect(() => Arrays.chunk([1, 2, 3], 0)).toThrow('size must be a positive integer, got 0'))
 })
+
+describe('Arrays.append', () => {
+    it('should add the item at the end', () => expect(Arrays.append([1, 2], 3)).toEqual([1, 2, 3]))
+
+    it('should append to an empty list', () => expect(Arrays.append([], 'a')).toEqual(['a']))
+
+    it('should keep every earlier item in place', () =>
+        expect(Arrays.append(['a', 'b', 'a'], 'c')).toEqual(['a', 'b', 'a', 'c']))
+
+    it('should keep an object by reference', () => {
+        const item = { id: 1 }
+        expect(Arrays.append([], item)[0]).toBe(item)
+    })
+
+    it('should append a falsy item as it is', () => expect(Arrays.append([1], 0)).toEqual([1, 0]))
+
+    it('should return a new list and leave the input alone', () => {
+        const input = [1, 2]
+        const result = Arrays.append(input, 3)
+        expect(result).not.toBe(input)
+        expect(input).toEqual([1, 2])
+    })
+})
+
+describe('Arrays.updateAt', () => {
+    it.each<[number, number[]]>([
+        [0, [9, 2, 3]],
+        [1, [1, 9, 3]],
+        [2, [1, 2, 9]],
+    ])('should swap the item at position %i', (index, expected) =>
+        expect(Arrays.updateAt([1, 2, 3], index, 9)).toEqual(expected),
+    )
+
+    it('should swap the only item of a single-item list', () =>
+        expect(Arrays.updateAt(['a'], 0, 'b')).toEqual(['b']))
+
+    it('should leave an empty list empty', () => expect(Arrays.updateAt([], 0, 'x')).toEqual([]))
+
+    it.each([-1, 3, 5, 1.5, NaN])('should leave the list alone for index %s', (index) =>
+        expect(Arrays.updateAt(['a', 'b', 'c'], index, 'x')).toEqual(['a', 'b', 'c']),
+    )
+
+    it('should return a new list and leave the input alone', () => {
+        const input = ['a']
+        const result = Arrays.updateAt(input, 0, 'b')
+        expect(result).not.toBe(input)
+        expect(input).toEqual(['a'])
+    })
+})
+
+describe('Arrays.removeAt', () => {
+    it.each<[number, number[]]>([
+        [0, [2, 3]],
+        [1, [1, 3]],
+        [2, [1, 2]],
+    ])('should drop the item at position %i', (index, expected) =>
+        expect(Arrays.removeAt([1, 2, 3], index)).toEqual(expected),
+    )
+
+    it('should drop only the item at the index when values repeat', () =>
+        expect(Arrays.removeAt(['a', 'b', 'a'], 0)).toEqual(['b', 'a']))
+
+    it('should empty a single-item list', () => expect(Arrays.removeAt(['a'], 0)).toEqual([]))
+
+    it('should leave an empty list empty', () => expect(Arrays.removeAt([], 0)).toEqual([]))
+
+    it.each([-1, 3, 5, 1.5, NaN])('should leave the list alone for index %s', (index) =>
+        expect(Arrays.removeAt(['a', 'b', 'c'], index)).toEqual(['a', 'b', 'c']),
+    )
+
+    it('should return a new list and leave the input alone', () => {
+        const input = ['a', 'b']
+        const result = Arrays.removeAt(input, 0)
+        expect(result).not.toBe(input)
+        expect(input).toEqual(['a', 'b'])
+    })
+})

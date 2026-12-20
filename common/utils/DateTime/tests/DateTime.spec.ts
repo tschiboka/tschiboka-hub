@@ -89,6 +89,35 @@ describe('DateTime', () => {
                 ['1 day = 24 hours', Units.Ms.fromDay(1), Units.Ms.fromHour(24)],
                 ['1 week = 7 days', Units.Ms.fromWeek(1), Units.Ms.fromDay(7)],
             ])('should preserve %s', (_, actual, expected) => expect(actual).toBe(expected)))
+
+        describe.each<[keyof typeof Units.Ms, [number, number][]]>([
+            [
+                'toMin',
+                [
+                    [0, 0],
+                    [60_000, 1],
+                    [300_000, 5],
+                    [30_000, 0.5],
+                    [1_800_000, 30],
+                ],
+            ],
+            [
+                'toHour',
+                [
+                    [0, 0],
+                    [3_600_000, 1],
+                    [7_200_000, 2],
+                    [1_800_000, 0.5],
+                    [86_400_000, 24],
+                ],
+            ],
+        ])(
+            'should define Ms.%s',
+            (fn, cases) =>
+                void it.each(cases)('should read %d ms as %f', (ms: number, expected: number) =>
+                    expect(Units.Ms[fn](ms)).toBe(expected),
+                ),
+        )
     })
 
     describe('Format.to', () => {

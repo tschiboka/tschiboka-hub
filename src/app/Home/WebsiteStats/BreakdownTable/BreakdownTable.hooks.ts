@@ -13,7 +13,7 @@ const useTable = () =>
         filters: BreakdownTableFilters,
         sorting: { default: { column: 'datetime', direction: 'desc' } },
         urlPersistence: { namespace: 'breakdown' },
-        toParams: BreakdownTableTransformers.Get,
+        toParams: BreakdownTableTransformers.Request.toGet,
     })
 
 export const BreakdownTableHooks = { useTable }

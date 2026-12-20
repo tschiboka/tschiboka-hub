@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Toast } from '@common-ux'
+import { BiChevronDown, BiChevronUp } from 'react-icons/bi'
+import { Button, Toast, ToastConstants } from '@common-ux'
 import { Query } from '@common-utils/Query'
 import { isDefined, isNullish, isUndefined } from '@common-utils/Predicate'
 import { NotificationConstants } from './Notification.constants'
@@ -40,6 +41,14 @@ export const NotificationProvider = ({ children }: NotificationProviderProps) =>
         setNotifications((current) => current.filter((notification) => notification.id !== id))
     }, [])
 
+    const dismissAll = useCallback(() => {
+        Object.entries(timers.current).forEach(([id, timer]) => {
+            clearTimeout(timer?.timeout)
+            delete timers.current[id]
+        })
+        setNotifications([])
+    }, [])
+
     const schedule = useCallback(
         (id: string, dismissAfterMs?: number) => {
             clearTimeout(timers.current[id]?.timeout)
@@ -71,8 +80,9 @@ export const NotificationProvider = ({ children }: NotificationProviderProps) =>
         (draft: NotificationDraft) => {
             sequence.current += 1
             const id = String(sequence.current)
-            // A message with something to open arrives open, so the reader sees it without asking.
-            const isExpanded = isDefined(draft.detail)
+            const isExpanded = isDefined(draft.isExpanded)
+                ? draft.isExpanded
+                : isDefined(draft.detail)
 
             setNotifications((current) => [...current, { ...draft, id, isExpanded }])
             schedule(id, resolveDismissAfterMs(draft))
@@ -133,6 +143,7 @@ export const NotificationProvider = ({ children }: NotificationProviderProps) =>
         notifications,
         notify,
         dismiss,
+        dismissAll,
         toggle,
         pause,
         resume,
@@ -141,7 +152,7 @@ export const NotificationProvider = ({ children }: NotificationProviderProps) =>
     return (
         <NotificationContext.Provider value={contextValues}>
             {children}
-            <Toast.Stack>
+            <Toast.Stack onDismissAll={isDefined(notifications[1]) ? dismissAll : undefined}>
                 {notifications.map((notification) => {
                     const {
                         id,
@@ -151,9 +162,26 @@ export const NotificationProvider = ({ children }: NotificationProviderProps) =>
                         kind,
                         status,
                         detail,
-                        actions,
+                        actions: raisedActions,
                         isExpanded,
                     } = notification
+                    const actions = detail ? (
+                        <>
+                            <Button
+                                variant="secondary"
+                                size="sm"
+                                onClick={() => toggle(id, !isExpanded)}
+                            >
+                                {isExpanded
+                                    ? ToastConstants.labels.collapse
+                                    : ToastConstants.labels.expand}
+                                {isExpanded ? <BiChevronUp /> : <BiChevronDown />}
+                            </Button>
+                            {raisedActions}
+                        </>
+                    ) : (
+                        raisedActions
+                    )
                     return (
                         <Toast.Item
                             key={id}
@@ -166,7 +194,6 @@ export const NotificationProvider = ({ children }: NotificationProviderProps) =>
                             actions={actions}
                             isExpanded={isExpanded}
                             dismissAfterMs={resolveDismissAfterMs(notification)}
-                            onToggle={() => toggle(id, !isExpanded)}
                             onPause={() => pause(id)}
                             onResume={() => resume(id)}
                             onDismiss={() => dismiss(id)}

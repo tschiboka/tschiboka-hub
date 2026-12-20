@@ -1,4 +1,17 @@
 export const CodeBlocksCode = {
+    Pre: {
+        highlighted: `<Pre language="tsx" content={\`const x = 42\`} />`,
+        plain: `<Pre language="json" content={jsonSnippet} isHighlighted={false} />`,
+        sizes: `{/* xs, sm, md (default) and lg */}
+<Pre language="json" content={jsonSnippet} size="lg" />`,
+    },
+    Composition: {
+        code: `{/* Code is its header over a Pre, which takes the same code props. */}
+<div className="Code">
+    <div className="Code__header">…</div>
+    <Pre content={content} language={language} isHighlighted={isHighlighted} size={size} />
+</div>`,
+    },
     Basic: {
         minimal: `<Code language="tsx" content={\`const x = 42\`} />`,
         withFileName: `<Code
@@ -14,8 +27,8 @@ export const CodeBlocksCode = {
         bash: `<Code language="bash" content={bashSnippet} />`,
     },
     CopyToClipboard: {
-        demo: `// Click the save icon in the header to copy the snippet.
-// A "Copied" message appears briefly to confirm the action.
+        demo: `// Click the copy button in the header to copy the snippet.
+// The icon turns to a tick for a moment to confirm the action.
 <Code language="tsx" content={snippet} />`,
     },
     Accessibility: {

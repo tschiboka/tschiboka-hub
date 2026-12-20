@@ -3,6 +3,7 @@ import { Button, Code, Heading, Main, Paragraph, Section, Spacer } from '@common
 import { Screen } from '@shared-components/Screen/Screen'
 import { AdminQueries } from './Admin.queries'
 import { BreakdownPreview, BreakdownPreviewMocks } from './BreakdownPreview'
+import { Settings } from './Settings'
 import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@api/app'
 import type { Nullable } from '@common-utils'
 
@@ -33,6 +34,13 @@ export const Admin = ({ path }: AdminProps) => {
         <Screen title="tschiboka | Admin" path={path} loginRequired variant="app" pageName="Admin">
             <Main>
                 <Heading>Admin</Heading>
+                <Section title="App Settings" expandable defaultOpen={false}>
+                    <Paragraph>
+                        The app settings the server accepts, read from the live settings and saved
+                        back through the upsert route.
+                    </Paragraph>
+                    <Settings />
+                </Section>
                 <Section title="Portfolio and API Daily Breakdown" expandable defaultOpen={false}>
                     <Paragraph>
                         You can trigger the daily breakdown manually or let it run automatically on

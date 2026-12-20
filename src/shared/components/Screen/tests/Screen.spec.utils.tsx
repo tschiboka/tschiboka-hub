@@ -2,7 +2,7 @@ import { createElement, Fragment, ReactNode } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, waitFor } from '@testing-library/react'
-import { AppProvider, SessionContext, VersionContext } from '@shared-context'
+import { AppProvider, Notifications, SessionContext, VersionContext } from '@shared-context'
 import { Accessor, Server } from '@common-ux/Test'
 import { isString, isNonEmpty } from '@common-utils'
 import { ScreenSetupOptions } from './Screen.spec.types'
@@ -44,7 +44,9 @@ const withScreenProviders = (options: ScreenSetupOptions) => {
                     }}
                 >
                     <AppProvider initialState={appContext}>
-                        <MemoryRouter initialEntries={route}>{children}</MemoryRouter>
+                        <Notifications.Provider>
+                            <MemoryRouter initialEntries={route}>{children}</MemoryRouter>
+                        </Notifications.Provider>
                     </AppProvider>
                 </VersionContext.Provider>
             </SessionContext.Provider>

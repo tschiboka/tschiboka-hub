@@ -23,7 +23,7 @@ const usePost = ({ onSuccess, onError }: UsePostProps = {}) => {
     return useMutation<PostMessageResponse, AxiosError<ErrorResponse>, ContactFormData>({
         mutationFn: (data) =>
             request
-                .post<PostMessageResponse>(ContactTransformers.Post(data))
+                .post<PostMessageResponse>(ContactTransformers.Request.toPost(data))
                 .then((res) => res.data),
         onSuccess,
         onError,

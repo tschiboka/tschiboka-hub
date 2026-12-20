@@ -1,5 +1,5 @@
 // @ts-nocheck — skill example, outside the tsconfig include.
-import { ClientTransformers } from '@common-utils'
+import { Transformer } from '@common-utils'
 import type { FeatureFormData } from './Feature.types'
 
 // Present only where the form shape and the request shape differ.
@@ -7,9 +7,11 @@ import type { FeatureFormData } from './Feature.types'
 //
 // Two differences here: `passwordConfirmation` is form-only and must never
 // reach the request, and the API takes `categoryId` rather than the object.
-const Post = ({ category, passwordConfirmation, ...rest }: FeatureFormData) => ({
+const toPost = ({ category, passwordConfirmation, ...rest }: FeatureFormData) => ({
     ...rest,
     categoryId: category?.id,
 })
 
-export const FeatureTransformers = ClientTransformers({ Post })
+export const FeatureTransformers = Transformer.Create({
+    Request: { toPost },
+})

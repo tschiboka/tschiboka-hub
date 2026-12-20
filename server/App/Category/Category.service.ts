@@ -1,7 +1,8 @@
 ﻿import mongoose from 'mongoose'
-import { Transformer, Server, ApiMessage } from '@common-utils'
+import { Server, ApiMessage } from '@common-utils'
 import { CategoryRepository } from './Category.repository'
 import { CategorySchema } from './Category.schema'
+import { CategoryTransformers } from './Category.transformers'
 import type { CategoryResource, PostCategoryPayload } from '@api/app'
 import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { ICategory } from './Category.types'
@@ -17,7 +18,7 @@ export const CategoryService = {
         const categories = isParent
             ? await CategoryRepository.findParentsByUser(_id)
             : await CategoryRepository.findByUser(_id)
-        return categories.map(Transformer.Api.toApiResource<CategoryResource>)
+        return categories.map(CategoryTransformers.Resource.toCategory)
     },
     /** Creates a category for the requesting user, enforcing uniqueness + parent rules. */
     create: async (user: CurrentUser, input: PostCategoryPayload): Promise<CategoryResource> => {
@@ -46,6 +47,6 @@ export const CategoryService = {
             userId: new mongoose.Types.ObjectId(String(_id)),
         } as Partial<ICategory>)
         await CategoryRepository.save(category)
-        return Transformer.Api.toApiResource<CategoryResource>(category)
+        return CategoryTransformers.Resource.toCategory(category)
     },
 }

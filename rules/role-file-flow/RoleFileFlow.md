@@ -43,7 +43,7 @@ alone without naming each chain.
 | `provider.tsx`                                                                                                                                               | yes      | a component; state belongs to `context` or `constants`                                  |
 | `context.ts`                                                                                                                                                 | yes      | one `CreateContext` call and no other statement                                         |
 | `columns.tsx`, `actions.ts`, `filters.ts`                                                                                                                    | yes      | a value; `cell`/`variant` helpers are selectors                                         |
-| `options.ts`, `constants.ts`, `defaults.ts`, `code.ts`, `styles.ts`                                                                                          | yes      | a value; a helper beside it is another constant                                         |
+| `options.ts`, `constants.ts`, `defaults.ts`, `code.ts`, `styles.ts`, `theme.ts`                                                                              | yes      | a value; a helper beside it is another constant                                         |
 | `routes.tsx`, `states.ts`                                                                                                                                    | yes      | a map; helpers are utils                                                                |
 | `service.ts`, `repository.ts`, `model.ts`, `router.ts`, `middleware.ts`, `auth.ts`, `permissions.ts`, `errors.ts`, `seed.ts`, `controller.ts`, `accessor.ts` | yes      | behaviour first, helpers imported from utils                                            |
 | `config.ts`                                                                                                                                                  | no       | a config groups the values it names, the way utils does                                 |
@@ -71,6 +71,7 @@ on the ending, lower-cased, so `defaults` and `buildDefaults` both answer `defau
 | `data`                       | `<Feature>.data.ts`         |
 | `selector`, `selectors`      | `<Feature>.selectors.ts`    |
 | `style`, `styles`            | `<Feature>.styles.ts`       |
+| `theme`                      | `<Feature>.theme.ts`        |
 | `utils`                      | `<Feature>.utils.ts`        |
 | `transformers`               | `<Feature>.transformers.ts` |
 | `columns`                    | `<Feature>.columns.tsx`     |

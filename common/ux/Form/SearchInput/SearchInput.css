@@ -1,0 +1,101 @@
+﻿.show-icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: calc(100% - 1rem);
+    width: 3rem;
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--form-border);
+    font-size: var(--font-md);
+    border-right: 2px solid var(--form-border);
+}
+
+.show-icon .color {
+    min-width: 20px;
+    min-height: 20px;
+    border: 2px solid var(--black-5);
+    border-radius: 5px;
+}
+
+.show-input-icon .icon-padding {
+    padding-left: 60px;
+}
+
+.wrapped-component.closed {
+    border-radius: var(--panel-radius);
+    /* box-shadow: var(--input-shadow); */
+}
+
+.wrapped-component.open {
+    border: 2px solid var(--form-border);
+    border-radius: 10px 10px 0 0;
+    box-shadow: var(--input-shadow);
+}
+
+.wrapped-component.open .wrapped-input {
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.wrapped-component.open input {
+    border: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 2px solid var(--form-border);
+    box-shadow: none;
+}
+
+.option-dropdown {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: -2px;
+    min-height: 100%;
+    width: calc(100% + 4px);
+    padding: 1rem;
+    background-color: var(--form-list-bg);
+    border: 2px solid var(--form-list-border);
+    border-radius: 0 0 10px 10px;
+    box-shadow: var(--form-list-shadow);
+    overflow-y: auto;
+    max-height: 200px;
+}
+
+.option-dropdown .option {
+    display: flex;
+    align-items: center;
+    padding: 0.15rem;
+    border-bottom: 1px solid var(--form-border);
+    color: var(--form-option-text-strong);
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    cursor: pointer;
+}
+
+.option-dropdown .option .icon {
+    margin-right: 20px;
+}
+
+.option-dropdown .option .highlight {
+    color: var(--form-text);
+    font-weight: bolder;
+}
+
+.option-dropdown .option .color {
+    min-width: 20px;
+    min-height: 20px;
+    border: 2px solid var(--black-5);
+    border-radius: 5px;
+}
+
+.option-dropdown .option:hover {
+    background-color: var(--form-option-bg-hover);
+    color: var(--form-selected-text);
+    box-shadow: var(--input-shadow);
+}
+
+.option-dropdown .option:last-of-type {
+    border-bottom: none;
+}

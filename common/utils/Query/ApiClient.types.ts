@@ -8,7 +8,7 @@ declare module 'axios' {
 }
 
 /** What a failed call amounts to, so a caller decides on the kind rather than on a status code. */
-export type ApiFailure = 'unauthorized' | 'forbidden' | 'network' | 'server' | 'other'
+export type ApiFailure = 'unauthorized' | 'forbidden' | 'invalid' | 'network' | 'server' | 'other'
 
 /** One failure as the interceptor saw it, kept to what a notice can say without the response. */
 export type ApiFailureEvent = {

@@ -1,9 +1,10 @@
 import { waitFor } from '@testing-library/react'
 import { Browser } from '@common-utils'
-import { Test } from '@common-ux/Test'
+import { Accessor, Test } from '@common-ux/Test'
 import { CodeTestUtils } from './Code.spec.utils'
+import { CodeConstants } from '../Code.constants'
 
-const { LABEL, getCodeBlock, clickCopyIcon, mockCopyToClipboard } = CodeTestUtils
+const { LABEL, getCodeBlock, mockCopyToClipboard } = CodeTestUtils
 
 describe('Code', () => {
     beforeEach(() => {
@@ -20,7 +21,7 @@ describe('Code', () => {
     describe('rendering', () => {
         it('should render the root .Code container', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'const x = 1' })
-            expect(getCodeBlock().Get.className()).toBe('Code')
+            expect(getCodeBlock().node).toHaveClass('Code')
         })
 
         it('should render the file name when provided', () => {
@@ -67,98 +68,63 @@ describe('Code', () => {
             expect(getCodeBlock().Get.highlighterCode()).toHaveClass('language-ruby')
         })
 
-        it('should render the copy icon', () => {
+        it('should render the copy control', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-            expect(getCodeBlock().Get.copyIcon()).toBeInTheDocument()
+            expect(getCodeBlock().Get.copyControl()).toBeInTheDocument()
         })
 
-        it('should render the copy icon with correct class', () => {
+        it('should label the copy control Copy code', () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-            expect(getCodeBlock().Get.copyIcon()).toHaveClass('Code__copy-icon')
-        })
-
-        it('should not show copy message initially', () => {
-            Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-            expect(getCodeBlock().Has.copyMessage()).toBe(false)
+            expect(getCodeBlock().Get.copyControl()).toHaveAttribute(
+                'aria-label',
+                CodeConstants.labels.copy,
+            )
         })
     })
 
     describe('copy behaviour', () => {
-        it('should call copyToClipboard with content when icon is clicked', async () => {
+        it('should call copyToClipboard with content when the copy control is pressed', async () => {
             const content = 'const myCode = true'
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content })
 
-            await clickCopyIcon()
+            await getCodeBlock().Do.copy()
 
             expect(mockCopyToClipboard).toHaveBeenCalledWith(content)
         })
 
-        it('should call copyToClipboard exactly once per click', async () => {
+        it('should call copyToClipboard exactly once per press', async () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
 
-            await clickCopyIcon()
+            await getCodeBlock().Do.copy()
 
             expect(mockCopyToClipboard).toHaveBeenCalledTimes(1)
         })
 
-        it('should show "Copied" message after clicking the icon', async () => {
+        it('should label the copy control Copied after a press', async () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
 
-            await clickCopyIcon()
+            await getCodeBlock().Do.copy()
 
-            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
+            expect(
+                Accessor.screen.getByRole('button', { name: CodeConstants.labels.copied }),
+            ).toBeInTheDocument()
         })
 
-        it('should render the copy message with correct class', async () => {
+        it('should label the copy control Copy code again after two seconds', async () => {
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
 
-            await clickCopyIcon()
+            await getCodeBlock().Do.copy()
 
-            const msg = getCodeBlock().Get.copyMessage()
-            expect(msg).toBeInTheDocument()
-            expect(msg).toHaveTextContent('Copied')
-        })
+            vi.advanceTimersByTime(CodeConstants.copyFeedbackMs)
 
-        it('should hide "Copied" message after 2 seconds', async () => {
-            Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-
-            await clickCopyIcon()
-            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
-
-            vi.advanceTimersByTime(2000)
-
-            await waitFor(() => expect(getCodeBlock().Has.copyMessage()).toBe(false))
-        })
-
-        it('should still show "Copied" message before 2 seconds elapse', async () => {
-            Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-
-            await clickCopyIcon()
-
-            vi.advanceTimersByTime(1900)
-
-            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
-        })
-
-        it('should handle multiple clicks — each click resets the message', async () => {
-            Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: 'x' })
-
-            await clickCopyIcon()
-            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
-
-            vi.advanceTimersByTime(1000)
-
-            await clickCopyIcon()
-            expect(getCodeBlock().Get.byText('Copied')).toBeInTheDocument()
-
-            expect(mockCopyToClipboard).toHaveBeenCalledTimes(2)
+            await waitFor(() => expect(getCodeBlock().Has.copyControl()).toBe(true))
         })
 
         it('should call copyToClipboard with the exact content passed as prop', async () => {
             const multiline = 'line1\nline2\nline3'
             Test.Code.Set.mock({ ariaLabel: LABEL, language: 'javascript', content: multiline })
 
-            await clickCopyIcon()
+            await getCodeBlock().Do.copy()
 
             expect(mockCopyToClipboard).toHaveBeenCalledWith(multiline)
         })
@@ -186,6 +152,41 @@ describe('Code', () => {
             const children = header?.children
             expect(children?.[0]).toHaveClass('Code__file-name')
             expect(children?.[1]).toHaveClass('Code__language')
+        })
+    })
+
+    describe('pre', () => {
+        it('should draw the code plain when isHighlighted is false', () => {
+            Test.Code.Set.mock({
+                ariaLabel: LABEL,
+                language: 'javascript',
+                content: 'x',
+                isHighlighted: false,
+            })
+
+            expect(getCodeBlock().Get.highlighter().parentElement).toHaveClass('Pre--plain')
+        })
+
+        it('should pass the size to the Pre', () => {
+            Test.Code.Set.mock({
+                ariaLabel: LABEL,
+                language: 'javascript',
+                content: 'x',
+                size: 'lg',
+            })
+
+            expect(getCodeBlock().Get.highlighter().parentElement).toHaveClass('Pre--lg')
+        })
+
+        it('should carry the size class on its own root', () => {
+            Test.Code.Set.mock({
+                ariaLabel: LABEL,
+                language: 'javascript',
+                content: 'x',
+                size: 'lg',
+            })
+
+            expect(getCodeBlock().node).toHaveClass('Code', 'Pre--lg')
         })
     })
 

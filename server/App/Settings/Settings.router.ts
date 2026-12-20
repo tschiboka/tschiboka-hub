@@ -18,7 +18,9 @@ export const SettingsRouter = Router()
         '/',
         AuthMiddleware.requireAdmin,
         async (req, res) => {
-            const settings = await SettingsService.create(req.body)
-            Server.ApiResponder.created(res, { settings })
+            const { settings, created } = await SettingsService.upsert(req.body)
+            if (created) return Server.ApiResponder.created(res, { settings })
+
+            return Server.ApiResponder.ok(res, { settings })
         },
     )

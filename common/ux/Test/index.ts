@@ -16,6 +16,7 @@ import { Link } from './Link'
 import { LoadingIndicator } from './LoadingIndicator'
 import { Overlay } from './Overlay'
 import { Pill } from './Pill'
+import { Pre } from './Pre'
 import { Radio } from './Radio'
 import { Region } from './Region'
 import { SearchInput } from './SearchInput'
@@ -47,6 +48,7 @@ export const Test = {
     LoadingIndicator,
     Overlay,
     Pill,
+    Pre,
     Radio,
     Region,
     SearchInput,

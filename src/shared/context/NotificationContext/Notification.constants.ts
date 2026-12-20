@@ -28,6 +28,12 @@ export const NotificationConstants: {
             message: ClientMessage.Network.TryAgainLater(),
             kind: 'FORBIDDEN',
         },
+        invalid: {
+            variant: 'warning',
+            title: ClientMessage.Network.Generic(),
+            message: ClientMessage.Network.Invalid(),
+            kind: 'INVALID',
+        },
         network: {
             variant: 'warning',
             title: ClientMessage.Network.Offline(),

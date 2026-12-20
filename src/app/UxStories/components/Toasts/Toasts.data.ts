@@ -10,6 +10,7 @@ import type {
 
 export const ToastsData: {
     variants: ToastVariant[]
+    detailJson: string
     variantCases: ToastVariantCase[]
     pillCases: ToastPillCase[]
     raiseCases: ToastRaiseCase[]
@@ -21,6 +22,17 @@ export const ToastsData: {
     queueProps: ToastPropRow[]
 } = {
     variants: ['error', 'warning', 'info', 'success'],
+    detailJson: `{
+  "settings": {
+    "maxUsers": 10,
+    "enableMaintenanceMode": false,
+    "enableUserRegistration": true,
+    "enabledFeatures": ["gym", "xmas"],
+    "registrationTokensExpireInMs": 86400000,
+    "sessionTokensExpireInMs": 3600000,
+    "sessionHeartbeatInMs": 60000
+  }
+}`,
     variantCases: [
         {
             variant: 'error',
@@ -58,13 +70,13 @@ export const ToastsData: {
         {
             key: 'status',
             title: 'Status alone',
-            message: 'The answer as the server worded it.',
+            message: 'One pill: code, dash, text — coloured by its class.',
             status: '503 Service Unavailable',
         },
         {
             key: 'both',
             title: 'Kind and status',
-            message: 'What failed, and what came back.',
+            message: 'The status pill wins; the kind is not drawn.',
             kind: 'SERVER',
             status: '500 Internal Server Error',
         },
@@ -197,13 +209,14 @@ export const ToastsData: {
             name: 'kind',
             type: 'string',
             defaultValue: '—',
-            description: 'What kind of failure this is, drawn as a pill.',
+            description: 'What kind of failure this is, drawn as a pill when no status came back.',
         },
         {
             name: 'status',
             type: 'string',
             defaultValue: '—',
-            description: "The answer behind the failure, already worded, in the variant's colour.",
+            description:
+                'The answer behind the failure, already worded, drawn as one `code - text` pill in its class colour.',
         },
         {
             name: 'detail',
@@ -221,13 +234,8 @@ export const ToastsData: {
             name: 'isExpanded',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Whether the reader has opened it, which shows the pills and the detail.',
-        },
-        {
-            name: 'onToggle',
-            type: 'VoidFunction',
-            defaultValue: '—',
-            description: 'Opens and closes the detail; without it, the detail is always shown.',
+            description:
+                'Whether the detail is shown; the button that flips it comes through actions.',
         },
         {
             name: 'onPause',
@@ -285,13 +293,13 @@ export const ToastsData: {
             name: 'kind',
             type: 'string',
             defaultValue: '—',
-            description: 'What kind of failure this is.',
+            description: 'What kind of failure this is, drawn only when no status came back.',
         },
         {
             name: 'status',
             type: 'string',
             defaultValue: '—',
-            description: 'The answer behind the failure, already worded.',
+            description: 'The answer behind the failure, already worded; one `code - text` pill.',
         },
         {
             name: 'detail',
@@ -347,7 +355,7 @@ export const ToastsData: {
             name: 'toggle',
             type: '(id: string, isExpanded: boolean) => void',
             defaultValue: '—',
-            description: 'Opens or closes a toast, showing its pills and its detail.',
+            description: 'Opens or closes a toast detail.',
         },
         {
             name: 'pause',

@@ -3,8 +3,9 @@ import { HttpStatus } from '../../Server/HttpStatus'
 const failureKinds: [number, string][] = [
     [HttpStatus.UNAUTHORIZED, 'unauthorized'],
     [HttpStatus.FORBIDDEN, 'forbidden'],
+    [HttpStatus.BAD_REQUEST, 'invalid'],
+    [HttpStatus.UNPROCESSABLE_ENTITY, 'invalid'],
     [HttpStatus.INTERNAL_SERVER_ERROR, 'server'],
-    [HttpStatus.BAD_REQUEST, 'other'],
     [HttpStatus.NOT_FOUND, 'other'],
 ]
 
@@ -19,7 +20,7 @@ const noticeKinds: [number, string][] = [
     [HttpStatus.UNAUTHORIZED, 'unauthorized'],
     [HttpStatus.FORBIDDEN, 'forbidden'],
     [HttpStatus.INTERNAL_SERVER_ERROR, 'server'],
-    [HttpStatus.BAD_REQUEST, 'other'],
+    [HttpStatus.BAD_REQUEST, 'invalid'],
 ]
 
 export const ApiClientMocks = {

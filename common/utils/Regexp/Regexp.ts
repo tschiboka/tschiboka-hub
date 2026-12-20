@@ -40,6 +40,8 @@ export const Regexp = {
     RepeatedHyphen: /-+/g,
     /** Matches a single forward slash, wherever it sits in a value. */
     Slash: /\//g,
+    /** Matches a slug: lower-case letters and digits in hyphen-separated words. */
+    Slug: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
     /** Matches the run a slug turns into one hyphen — whitespace and underscores together. */
     SlugSeparator: /[\s_]+/g,
     /** Matches a slash on either edge of a value — leading or trailing, whichever is there. */

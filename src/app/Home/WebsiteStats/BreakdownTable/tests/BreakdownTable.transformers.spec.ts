@@ -7,14 +7,14 @@ const { tableState } = BreakdownTableMocks
 
 describe('BreakdownTableTransformers', () => {
     it('should carry the filters it was given', () => {
-        const query = BreakdownTableTransformers.Get(tableState.build())
+        const query = BreakdownTableTransformers.Request.toGet(tableState.build())
 
         expect(query.path).toBe(Paths.Client.Portfolio.Article.Maybe)
         expect(query.type).toBe('message')
     })
 
     it('should name the sort column and send no direction when descending', () => {
-        const query = BreakdownTableTransformers.Get(tableState.build())
+        const query = BreakdownTableTransformers.Request.toGet(tableState.build())
 
         expect(query.sortBy).toBe('datetime')
         expect(query.asc).toBeUndefined()
@@ -25,7 +25,7 @@ describe('BreakdownTableTransformers', () => {
             .modify({ sorting: { column: 'path', direction: 'asc' } })
             .build()
 
-        const query = BreakdownTableTransformers.Get(ascending)
+        const query = BreakdownTableTransformers.Request.toGet(ascending)
 
         expect(query.sortBy).toBe('path')
         expect(query.asc).toBe('true')
@@ -34,7 +34,7 @@ describe('BreakdownTableTransformers', () => {
     it('should stringify the page number and the page size', () => {
         const paged = tableState.modify({ pagination: { pageNumber: 2, pageSize: 50 } }).build()
 
-        const query = BreakdownTableTransformers.Get(paged)
+        const query = BreakdownTableTransformers.Request.toGet(paged)
 
         expect(query.pageNumber).toBe('2')
         expect(query.pageSize).toBe('50')
@@ -43,6 +43,6 @@ describe('BreakdownTableTransformers', () => {
     it('should send no sort when the table sorts by a column the API does not know', () => {
         const unsorted = tableState.modify({ sorting: { column: '', direction: 'asc' } }).build()
 
-        expect(BreakdownTableTransformers.Get(unsorted).sortBy).toBeUndefined()
+        expect(BreakdownTableTransformers.Request.toGet(unsorted).sortBy).toBeUndefined()
     })
 })

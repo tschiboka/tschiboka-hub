@@ -1,4 +1,5 @@
 import { Accessor } from '../Accessor'
+import { CodeConstants } from '../../Code'
 
 // The code block a story draws, and the parts it shows.
 export class CodeAccessor extends Accessor {
@@ -10,15 +11,14 @@ export class CodeAccessor extends Accessor {
             language: () => this.element.querySelector('.Code__language'),
             highlighter: () => this.require('pre'),
             highlighterCode: () => this.require('pre > code'),
-            copyIcon: () => this.require('.Code__copy-icon'),
-            copyMessage: () => this.element.querySelector('.Code__copy-message'),
+            copyControl: () => this.scope.getByRole('button', { name: CodeConstants.labels.copy }),
         }
     }
 
     get Do() {
         return {
             ...super.Do,
-            clickCopyIcon: async () => await Accessor.user.click(this.Get.copyIcon()),
+            copy: async () => await Accessor.user.click(this.Get.copyControl()),
         }
     }
 }

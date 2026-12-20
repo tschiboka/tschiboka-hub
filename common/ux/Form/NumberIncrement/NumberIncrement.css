@@ -1,0 +1,43 @@
+/* NumberIncrement */
+.number-increment .number-field__box {
+    width: fit-content;
+}
+
+.number-increment .number-field__input {
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.number-increment__btn {
+    all: unset;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    font-size: var(--font-sm);
+    color: var(--form-action);
+    cursor: pointer;
+}
+
+.number-increment__btn--decrease {
+    left: 0.5rem;
+}
+
+.number-increment__btn--increase {
+    right: 0.5rem;
+}
+
+.number-increment__btn:hover {
+    color: var(--form-action-hover);
+}
+
+.number-increment__btn:focus-visible {
+    outline: 2px solid var(--form-focus-ring);
+    outline-offset: 2px;
+}
+
+.number-increment__btn:disabled {
+    color: var(--form-action-disabled);
+    cursor: not-allowed;
+}

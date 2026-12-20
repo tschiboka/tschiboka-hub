@@ -14,6 +14,10 @@
     --panel-shadow:
         10px 10px 30px rgba(0, 0, 0, 0.7), -5px -5px 5px rgba(255, 255, 255, 0.02),
         inset 10px 10px 20px black;
+    --panel-shadow-raised:
+        10px 10px 30px rgba(0, 0, 0, 0.7), -5px -5px 5px rgba(255, 255, 255, 0.02),
+        inset -10px -10px 20px black;
+    --shadow-light: 0 2px 4px color-mix(in srgb, var(--black-0) 15%, transparent);
     --input-shadow:
         5px 5px 5px black, -3px -3px 3px rgba(255, 255, 255, 0.03), inset 15px 15px 20px black,
         inset -10px -10px 15px rgba(255, 255, 255, 0.02);
@@ -27,13 +31,55 @@
         inset 2px 2px 4px rgba(255, 255, 255, 0.1), inset -2px -2px 4px rgba(0, 0, 0, 0.4);
     --btn-shadow-active:
         inset 2px 2px 4px rgba(0, 0, 0, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 0.05);
+
+    /* Form controls */
+    --form-bg: var(--black-x);
+    --form-bg-active: var(--black-0a50);
+    --form-border: var(--black-2);
+    --form-border-focus: var(--accent-dark-3);
+    --form-text: var(--accent-dark-3);
+    --form-placeholder: var(--black-3);
+    --form-label-bg: var(--black-x);
+    --form-label-text: var(--white-3);
+    --form-label-text-focus: var(--accent-dark-1);
+    --form-action: var(--accent-dark-3);
+    --form-action-hover: var(--accent-dark-1);
+    --form-action-disabled: var(--accent-dark-5);
+    --form-selected-bg: var(--accent-dark-3);
+    --form-selected-text: var(--white-0);
+    --form-selected-border: var(--black-2);
+    --form-option-text: var(--white-3);
+    --form-option-text-muted: var(--white-4);
+    --form-option-text-strong: var(--white-2);
+    --form-option-text-hover: var(--accent-dark-1);
+    --form-option-bg-hover: var(--black-2);
+    --form-list-bg: var(--black-x);
+    --form-list-border: var(--black-2);
+    --form-list-shadow: var(--panel-shadow);
+    --form-focus-ring: var(--accent-dark-3);
+    --form-error-text: var(--error-dark-1);
+    --form-error-border: var(--error);
+    --form-error-bg-hover: var(--error-dark-3);
+    --form-action-error: var(--error-dark-3);
+    --form-action-error-hover: var(--error-dark-1);
+    --form-action-error-disabled: var(--error-dark-5);
+    --form-message-text: var(--white-4);
+    --form-disabled-bg: var(--black-2);
+    --form-disabled-border: var(--black-3);
+    --form-disabled-text: var(--black-4);
+    --form-disabled-opacity: 0.55;
 }
 
 .light {
     --panel-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.8);
+    --panel-shadow-raised: 2px 2px 4px rgba(0, 0, 0, 0.15), -1px -1px 3px rgba(255, 255, 255, 0.8);
     --input-shadow:
         2px 2px 4px rgba(0, 0, 0, 0.1), -2px -2px 4px rgba(255, 255, 255, 0.7),
         inset 1px 1px 2px rgba(0, 0, 0, 0.05);
     --pressed-shadow:
         inset 2px 2px 4px rgba(0, 0, 0, 0.12), inset -1px -1px 3px rgba(255, 255, 255, 0.6);
+    --form-bg: var(--white-3);
+    --form-bg-active: var(--white-3);
+    --form-text: var(--black-0);
+    --form-placeholder: var(--black-0);
 }

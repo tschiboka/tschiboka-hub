@@ -42,7 +42,7 @@ export const LevelController = {
         const level = await LevelRepository.findByName(name)
 
         if (!level) throw Server.ApiResponder.notFound('level')
-        return Server.ApiResponder.ok(res, Transformer.Api.toApiResource<WdaLevelResource>(level))
+        return Server.ApiResponder.ok(res, Transformer.Resource.toResource<WdaLevelResource>(level))
     },
     // Validates a level, then upserts it and answers with the stored one.
     UpsertLevel: async (

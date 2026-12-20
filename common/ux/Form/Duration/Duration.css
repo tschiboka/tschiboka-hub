@@ -1,0 +1,65 @@
+﻿/* Duration */
+.duration-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.duration-field__label {
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    color: var(--form-label-text);
+}
+
+.duration-field__units {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+}
+
+/* Three columns from md up: a two-unit duration sits in the first two, under its neighbour's. */
+@media (min-width: 768px) {
+    .duration-field__units {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.duration-field__unit {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    color: var(--form-label-text);
+}
+
+.duration-field__unit .number-field {
+    width: auto;
+}
+
+.option-dropdown {
+    scrollbar-color: var(--form-action) transparent;
+}
+
+.option-dropdown::-webkit-scrollbar {
+    width: 4px;
+    margin: 0.6rem 0;
+    border-radius: var(--panel-radius);
+    background: transparent;
+}
+
+.option-dropdown::-webkit-scrollbar-track {
+    margin: 0.6rem 0;
+    border-radius: var(--panel-radius);
+    background: transparent;
+}
+
+.option-dropdown::-webkit-scrollbar-thumb {
+    border-radius: var(--panel-radius);
+    background: var(--form-action);
+}
+
+.duration-field .error-msg {
+    margin-top: 0;
+}

@@ -47,7 +47,7 @@ export const Xmas = () => {
 
     const logout = LogoutHooks.useLogout()
     const submitHandler = (data: XmasFormData) =>
-        user ? submitMessage(XmasTransformers.Post(data, user)) : logout()
+        user ? submitMessage(XmasTransformers.Request.toPost(data, user)) : logout()
 
     const pagePingStatus =
         (pingResponse.isLoading && 'LOADING...') ||

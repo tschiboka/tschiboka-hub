@@ -18,8 +18,13 @@ import type { SettingsInput } from '../App/Settings'
 export const ServerTest = {
     Set: {
         /** Stores the settings singleton, with any field a case cares about overridden. */
-        settings: (patch: Partial<SettingsInput> = {}) =>
-            SettingsService.create(ServerMocks.settings.modify(patch).build()),
+        settings: async (patch: Partial<SettingsInput> = {}) => {
+            const { settings } = await SettingsService.upsert(
+                ServerMocks.settings.modify(patch).build(),
+            )
+
+            return settings
+        },
         /** Stores one user — the row a duplicate-name, duplicate-email or log-in case needs. */
         user: async (patch: Partial<IUser> = {}) => {
             const user = UsersRepository.create(ServerMocks.user.modify(patch).build())

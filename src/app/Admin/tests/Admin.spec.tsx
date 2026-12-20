@@ -25,7 +25,9 @@ describe('Admin', () => {
 
         it('should disable the button and label it until the job answers', async () => {
             const dailyBreakdown = AdminMockHandlers.DailyBreakdown.Hold()
-            const { Expect, Flow, WaitFor } = AdminHarness.Render({ handlers: [dailyBreakdown] })
+            const { Expect, Flow, WaitFor } = AdminHarness.Render({
+                handlers: [AdminMockHandlers.Settings.Get, dailyBreakdown],
+            })
 
             await Flow.runDailyBreakdown()
             Expect.disabled.sendingButton()
@@ -36,7 +38,10 @@ describe('Admin', () => {
 
         it('should leave the response panel empty when the job is rejected', async () => {
             const { Expect, Flow, WaitFor } = AdminHarness.Render({
-                handlers: [AdminMockHandlers.DailyBreakdown.PostRejected],
+                handlers: [
+                    AdminMockHandlers.Settings.Get,
+                    AdminMockHandlers.DailyBreakdown.PostRejected,
+                ],
             })
 
             await Flow.runDailyBreakdown()
@@ -58,7 +63,9 @@ describe('Admin', () => {
 
         it('should disable the button and label it until the job answers', async () => {
             const backfill = AdminMockHandlers.Backfill.Hold()
-            const { Expect, Flow, WaitFor } = AdminHarness.Render({ handlers: [backfill] })
+            const { Expect, Flow, WaitFor } = AdminHarness.Render({
+                handlers: [AdminMockHandlers.Settings.Get, backfill],
+            })
 
             await Flow.runBackfill()
             Expect.disabled.backfillingButton()

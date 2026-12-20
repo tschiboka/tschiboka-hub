@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ToastVariant } from '@common-ux/Toast'
-import type { Dictionary, Nullable } from '@common-utils/Generics'
+import type { Dictionary, Nullable, VoidFunction } from '@common-utils/Generics'
 
 /** One message waiting on screen: every raise is its own toast, never a replacement. */
 export type Notification = {
@@ -51,6 +51,7 @@ export type NotificationContextValues = {
     notifications: Notification[]
     notify: (draft: NotificationDraft) => void
     dismiss: (id: string) => void
+    dismissAll: VoidFunction
     toggle: (id: string, isExpanded: boolean) => void
     pause: (id: string) => void
     resume: (id: string) => void

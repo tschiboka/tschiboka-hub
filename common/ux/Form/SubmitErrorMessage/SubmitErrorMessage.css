@@ -1,0 +1,53 @@
+﻿.submit-error-message {
+    padding: 0.5rem 2.5rem;
+    margin: 1rem 2rem;
+    text-align: center;
+    font-size: var(--font-sm);
+    font-family: monospace;
+    font-variant: small-caps;
+    background-color: var(--black-0a50);
+    border-radius: var(--panel-radius);
+    overflow-wrap: anywhere;
+}
+
+.submit-error-message.error {
+    color: var(--error);
+    background-color: var(--error-dark-5a20);
+    border: 1px solid var(--error-dark-3);
+}
+
+.submit-error-message.success {
+    color: var(--success-dark-1);
+    border: 1px solid var(--success);
+}
+
+.submit-error-message.info {
+    color: var(--accent-dark-2);
+    border: 1px solid var(--accent-dark-3);
+}
+
+.submit-error-message.warning {
+    color: var(--warning-dark-1);
+    border: 1px solid var(--warning);
+}
+
+.submit-success-message {
+    padding: 0.5rem 2.5rem;
+    margin: 1rem 2rem;
+    text-align: center;
+    font-size: var(--font-sm);
+    font-family: monospace;
+    font-variant: small-caps;
+    color: var(--success-dark-1);
+    background-color: var(--success-dark-5a20);
+    border: 1px solid var(--success-dark-3);
+    border-radius: var(--panel-radius);
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    .submit-error-message,
+    .submit-success-message {
+        margin: 1rem 2.5rem;
+    }
+}

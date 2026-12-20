@@ -1,0 +1,66 @@
+import { Arrays, DateTime } from '@common-utils'
+import type { DurationUnit } from './Duration.types'
+
+/** The units a duration granulates into, what each is worth in milliseconds, and the values it offers. */
+export const DurationConstants = {
+    unitOrder: [
+        'year',
+        'month',
+        'week',
+        'day',
+        'hour',
+        'minute',
+        'second',
+        'millisecond',
+    ] as DurationUnit[],
+    unitMs: {
+        year: DateTime.Units.Ms.fromYear(),
+        month: DateTime.Units.Ms.fromMonth(),
+        week: DateTime.Units.Ms.fromWeek(),
+        day: DateTime.Units.Ms.fromDay(),
+        hour: DateTime.Units.Ms.fromHour(),
+        minute: DateTime.Units.Ms.fromMin(),
+        second: DateTime.Units.Ms.fromSec(),
+        millisecond: 1,
+    },
+    unitLabels: {
+        year: 'Years',
+        month: 'Months',
+        week: 'Weeks',
+        day: 'Days',
+        hour: 'Hours',
+        minute: 'Minutes',
+        second: 'Seconds',
+        millisecond: 'Milliseconds',
+    },
+    unitMax: {
+        year: 100,
+        month: 12,
+        week: 4,
+        day: 6,
+        hour: 23,
+        minute: 59,
+        second: 59,
+        millisecond: 999,
+    },
+    unitValues: {
+        year: Arrays.generate(101, (index) => index),
+        month: Arrays.generate(13, (index) => index),
+        week: Arrays.generate(5, (index) => index),
+        day: Arrays.generate(7, (index) => index),
+        hour: Arrays.generate(24, (index) => index),
+        minute: Arrays.generate(60, (index) => index),
+        second: Arrays.generate(60, (index) => index),
+        millisecond: Arrays.generate(1000, (index) => index),
+    },
+    emptyParts: {
+        year: 0,
+        month: 0,
+        week: 0,
+        day: 0,
+        hour: 0,
+        minute: 0,
+        second: 0,
+        millisecond: 0,
+    },
+}

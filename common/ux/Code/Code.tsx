@@ -1,8 +1,9 @@
-import SyntaxHighlighter from 'react-syntax-highlighter'
-import { AiFillSave } from 'react-icons/ai'
-import { useState } from 'react'
-import { Browser, DateTime } from '@common-utils'
-import { tschibokaDark } from './Code.theme'
+import { useEffect, useState } from 'react'
+import { MdCheck, MdContentCopy } from 'react-icons/md'
+import { Browser } from '@common-utils'
+import { CodeConstants } from './Code.constants'
+import { Pre } from '../Pre'
+import type { PreSize } from '../Pre'
 import type { AccessibleProps } from '../index.types'
 import './Code.styles.css'
 
@@ -10,39 +11,61 @@ type CodeProps = AccessibleProps & {
     fileName?: string
     language: string
     content: string
+    isHighlighted?: boolean
+    size?: PreSize
     highlightRow?: [number]
 }
 
 /**
- * A code block with its file name, language and a copy control.
+ * A code block: its header — file name, language and copy control — over a `Pre`.
  *
- * @param props - what the element is given.
+ * @param props - the snippet, its language, whether to highlight it and how large to draw it.
  * @example
  * <Code language="ts" content={source} fileName="Example.ts" />
  */
-export const Code = ({ fileName, language, content, ariaLabel, className, style }: CodeProps) => {
-    const [showCopyMessage, setShowCopyMessage] = useState(false)
+export const Code = ({
+    fileName,
+    language,
+    content,
+    isHighlighted = true,
+    size = 'md',
+    ariaLabel,
+    className,
+    style,
+}: CodeProps) => {
+    const [isCopied, setIsCopied] = useState(false)
+
+    useEffect(() => {
+        if (!isCopied) return
+
+        const id = window.setTimeout(() => setIsCopied(false), CodeConstants.copyFeedbackMs)
+        return () => window.clearTimeout(id)
+    }, [isCopied])
+
+    const copy = () => {
+        void Browser.copyToClipboard(content)
+        setIsCopied(true)
+    }
+
     return (
-        <div aria-label={ariaLabel} className={className ?? 'Code'} style={style}>
+        <div
+            aria-label={ariaLabel}
+            className={[className ?? 'Code', `Pre--${size}`].join(' ')}
+            style={style}
+        >
             <div className="Code__header">
                 <span className="Code__file-name">{fileName}</span>
                 <span className="Code__language">[{language}]</span>
-                {showCopyMessage && <span className="Code__copy-message">Copied</span>}
-                <AiFillSave
-                    className="Code__copy-icon"
-                    onClick={() => {
-                        setShowCopyMessage(true)
-                        const messageDelay = setTimeout(() => {
-                            setShowCopyMessage(false)
-                            clearTimeout(messageDelay)
-                        }, DateTime.Units.Ms.fromSec(2))
-                        void Browser.copyToClipboard(content)
-                    }}
-                />
+                <button
+                    type="button"
+                    className="Code__copy"
+                    aria-label={isCopied ? CodeConstants.labels.copied : CodeConstants.labels.copy}
+                    onClick={copy}
+                >
+                    {isCopied ? <MdCheck /> : <MdContentCopy />}
+                </button>
             </div>
-            <SyntaxHighlighter language={language} style={tschibokaDark}>
-                {content}
-            </SyntaxHighlighter>
+            <Pre content={content} language={language} isHighlighted={isHighlighted} size={size} />
         </div>
     )
 }

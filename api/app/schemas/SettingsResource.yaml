@@ -10,17 +10,24 @@ required:
 properties:
     maxUsers:
         type: number
+        description: Whole number of accounts the app allows, 1 to 10000.
     enableMaintenanceMode:
         type: boolean
+        description: When true, visitors see the maintenance page and nobody can sign in.
     enableUserRegistration:
         type: boolean
+        description: When true, visitors may create their own account.
     enabledFeatures:
         type: array
+        description: Unique feature keys, each 5 to 20 characters of lower-case letters, digits or hyphens.
         items:
             type: string
     registrationTokensExpireInMs:
         type: number
+        description: How long a registration token stays usable, in milliseconds, 30 minutes to 24 hours.
     sessionTokensExpireInMs:
         type: number
+        description: How long a session stays signed in, in milliseconds, 30 minutes to 24 hours.
     sessionHeartbeatInMs:
         type: number
+        description: How often a session is checked against the server, in milliseconds, 1 hour to 24 hours.

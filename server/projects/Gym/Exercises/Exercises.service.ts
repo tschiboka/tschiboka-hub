@@ -1,7 +1,8 @@
-﻿import { Server, Transformer, isValidObjectId } from '@common-utils'
+﻿import { Server, isValidObjectId } from '@common-utils'
 import { ExercisesRepository } from './Exercises.repository'
 import { ExercisesPermissions } from './Exercises.permissions'
 import { ExercisesSchema } from './Exercises.schema'
+import { ExercisesTransformers } from './Exercises.transformers'
 import type { GymExerciseResource, PatchGymExercisePayload } from '@api/projects'
 import type { CurrentUser } from '@common-utils/Server/Permissions'
 import type { ExerciseValidationInput } from './Exercises.types'
@@ -11,7 +12,7 @@ export const ExercisesService = {
     /** Lists canonical exercises plus the requesting user's own private ones. */
     listVisibleTo: async (user: CurrentUser): Promise<GymExerciseResource[]> => {
         const exercises = await ExercisesRepository.findVisibleTo(user._id)
-        return exercises.map(Transformer.Api.toApiResource<GymExerciseResource>)
+        return exercises.map(ExercisesTransformers.Resource.toExercise)
     },
     /** Creates a canonical exercise from validated input. */
     create: async (input: ExerciseValidationInput): Promise<GymExerciseResource> => {
@@ -19,10 +20,14 @@ export const ExercisesService = {
         if (result.error) throw Server.ApiResponder.badRequest(result.error)
 
         const { value } = result
-        const exercise = ExercisesRepository.create({ ...value, source: 'canonical' })
+        const exercise = ExercisesRepository.create({
+            ...value,
+            source: 'canonical',
+            ownerId: undefined,
+        })
         await ExercisesRepository.save(exercise)
 
-        return Transformer.Api.toApiResource<GymExerciseResource>(exercise)
+        return ExercisesTransformers.Resource.toExercise(exercise)
     },
     /** Updates an exercise the user is allowed to modify. */
     update: async (
@@ -45,7 +50,7 @@ export const ExercisesService = {
         exercise.set(patch)
         await ExercisesRepository.save(exercise)
 
-        return Transformer.Api.toApiResource<GymExerciseResource>(exercise)
+        return ExercisesTransformers.Resource.toExercise(exercise)
     },
     /** Deletes an exercise the user is allowed to modify. */
     remove: async (id: string, user: CurrentUser): Promise<void> => {

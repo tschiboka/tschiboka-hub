@@ -10,18 +10,16 @@ export type ToastProps = {
     title: string
     message: string
     variant?: ToastVariant
-    /** What kind of failure this is, carried in a pill. */
+    /** What kind of failure this is, carried in a pill when no status came back. */
     kind?: string
-    /** The answer behind the failure, already worded - `500 Internal Server Error`. */
+    /** The answer behind the failure - `500 Internal Server Error` - drawn as one `500 - Internal Server Error` pill. */
     status?: string
     /** The answer itself, shown only while the toast is open. */
     detail?: string
     /** How long it stays, in milliseconds; omitted means it waits to be closed. */
     dismissAfterMs?: number
-    /** Whether the reader has opened it, which shows the pills and the detail. */
+    /** Whether the detail is shown; the button that flips it comes through `actions`. */
     isExpanded?: boolean
-    /** Opens or closes it; given wherever there is a `detail` to open. */
-    onToggle?: VoidFunction
     /** Holds the countdown while the reader is on the toast. */
     onPause?: VoidFunction
     onResume?: VoidFunction
@@ -34,4 +32,6 @@ export type ToastProps = {
 /** Where the raised messages sit, and the toasts drawn in it. */
 export type ToastStackProps = {
     children: ReactNode
+    /** Clears every toast at once; given while there is more than one to clear. */
+    onDismissAll?: VoidFunction
 }

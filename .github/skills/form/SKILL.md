@@ -142,11 +142,13 @@ Rules:
 
 ### `<Feature>.transformers.ts`
 
-Return type: a `<Feature>Transformers` object from `ClientTransformers`.
+Return type: a `<Feature>Transformers` object from `Transformer.Create`.
 Example: [`Feature.transformers.ts`](./Feature.transformers.ts)
 Rules:
 
 - Only exists where the form shape and the request shape differ.
-- One verb per request the form makes. All five verbs come back, always; one the caller did not supply throws when called, naming itself.
+- The form direction is `Form` — the live data as fields is `toFormData`.
+- The request direction is `Request` — the HTTP verb leaf is `toPost`, `toPut` or `toPatch`.
+- Each leaf names what it produces: `to<Result>`; only the verbs the form uses are declared.
 - Validates nothing — the schema already did.
 - Drops form-only fields so they never reach the request.

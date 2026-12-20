@@ -1,16 +1,18 @@
 // @ts-nocheck — skill example, outside the tsconfig include.
 
-import { ClientTransformers } from '@common-utils'
+import { Transformer } from '@common-utils'
 import type { Optional } from '@common-utils'
 import type { PostFeatureMessagePayload } from '@api/app'
 import type { FeatureFormData } from './Feature.types'
 
 /** Form → API payload. One verb per request the feature makes. */
-const Post = (data: FeatureFormData, context?: Optional<unknown>): PostFeatureMessagePayload => ({
+const toPost = (data: FeatureFormData, context?: Optional<unknown>): PostFeatureMessagePayload => ({
     ...data,
     field1: data.field1,
     field2: data.field2.fn(),
     field3: data.field3.fn(context),
 })
 
-export const FeatureTransformers = ClientTransformers({ Post })
+export const FeatureTransformers = Transformer.Create({
+    Request: { toPost },
+})

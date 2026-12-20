@@ -32,7 +32,7 @@ owns the spelling of that last one.
 `controller`, `data`, `defaults`, `demos`, `errors`, `filters`, `generated`, `handlers`, `harness`,
 `hooks`, `middleware`, `mocks`, `mockHandlers`, `model`, `options`, `permissions`, `provider`,
 `reducer`, `queries`, `repository`, `router`, `routes`, `schema`, `seed`, `selectors`, `service`,
-`spec`, `states`, `storage`, `styles`, `transformers`, `types`, `utils`.
+`spec`, `states`, `storage`, `styles`, `theme`, `transformers`, `types`, `utils`.
 
 The same list is `AllowedRoles`, and the same roles decide `role-export-name` and `role-comment`.
 The patterns built from it are not data but code: `AllowedSuffixRegexps` is assembled in the rule

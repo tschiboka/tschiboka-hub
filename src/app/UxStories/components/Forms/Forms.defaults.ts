@@ -15,5 +15,10 @@ export const FormsDefaults = {
         terms: false,
         framework: '',
         language: '',
+        duration: 0,
+        count: 0,
+        seats: 0,
+        guests: 0,
+        features: [],
     } satisfies DemoForm,
 }

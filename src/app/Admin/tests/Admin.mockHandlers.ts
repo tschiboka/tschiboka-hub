@@ -1,5 +1,6 @@
-import { RequestBuilder, HttpMethods } from '@common-ux/Test'
+import { MockBuilder, RequestBuilder, HttpMethods } from '@common-ux/Test'
 import { Server } from '@common-utils'
+import { SettingsMocks } from '@common-mocks'
 import { AdminMocks } from './Admin.mocks'
 
 /** POST /api/schedule/daily-breakdown — succeeds with a success flag. */
@@ -50,6 +51,21 @@ const holdBackfill = () =>
         hold: true,
     })
 
+/** GET /api/settings — the live settings the form fills itself from. */
+const getSettings = RequestBuilder({
+    path: '/api/settings',
+    method: HttpMethods.GET,
+    response: MockBuilder({ settings: SettingsMocks.build() }),
+})
+
+/** POST /api/settings — the upsert takes the form's payload and answers the saved settings. */
+const postSettings = RequestBuilder({
+    path: '/api/settings',
+    method: HttpMethods.POST,
+    request: AdminMocks.settingsPayload,
+    response: MockBuilder({ settings: SettingsMocks.build() }),
+})
+
 export const AdminMockHandlers = {
     Backfill: {
         Hold: holdBackfill,
@@ -61,5 +77,9 @@ export const AdminMockHandlers = {
         PostRejected: postDailyBreakdownRejected,
         PostRejectedNoMessage: postDailyBreakdownRejectedNoMessage,
     },
-    Defaults: [postDailyBreakdown, postBackfill],
+    Settings: {
+        Get: getSettings,
+        Post: postSettings,
+    },
+    Defaults: [postDailyBreakdown, postBackfill, getSettings, postSettings],
 }

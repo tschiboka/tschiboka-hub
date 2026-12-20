@@ -217,22 +217,64 @@ export type SandboxResource = {
 }
 
 export type SettingsResource = {
+    /**
+     * Whole number of accounts the app allows, 1 to 10000.
+     */
     maxUsers: number
+    /**
+     * When true, visitors see the maintenance page and nobody can sign in.
+     */
     enableMaintenanceMode: boolean
+    /**
+     * When true, visitors may create their own account.
+     */
     enableUserRegistration: boolean
+    /**
+     * Unique feature keys, each 5 to 20 characters of lower-case letters, digits or hyphens.
+     */
     enabledFeatures: Array<string>
+    /**
+     * How long a registration token stays usable, in milliseconds, 30 minutes to 24 hours.
+     */
     registrationTokensExpireInMs: number
+    /**
+     * How long a session stays signed in, in milliseconds, 30 minutes to 24 hours.
+     */
     sessionTokensExpireInMs: number
+    /**
+     * How often a session is checked against the server, in milliseconds, 1 hour to 24 hours.
+     */
     sessionHeartbeatInMs: number
 }
 
 export type PostSettingsPayload = {
+    /**
+     * Whole number of accounts the app allows, 1 to 10000.
+     */
     maxUsers: number
+    /**
+     * When true, visitors see the maintenance page and nobody can sign in.
+     */
     enableMaintenanceMode: boolean
+    /**
+     * When true, visitors may create their own account.
+     */
     enableUserRegistration: boolean
+    /**
+     * Unique feature keys, each 5 to 20 characters of lower-case letters, digits or hyphens.
+     */
     enabledFeatures: Array<string>
+    /**
+     * How long a registration token stays usable, in milliseconds, 30 minutes to 24 hours.
+     */
     registrationTokensExpireInMs: number
+    /**
+     * How long a session stays signed in, in milliseconds, 30 minutes to 24 hours.
+     */
     sessionTokensExpireInMs: number
+    /**
+     * How often a session is checked against the server, in milliseconds, 1 hour to 24 hours.
+     */
     sessionHeartbeatInMs: number
 }
 
@@ -842,10 +884,6 @@ export type PostSettingsErrors = {
      */
     403: ErrorResponse
     /**
-     * Settings already exist.
-     */
-    409: ErrorResponse
-    /**
      * An unexpected failure.
      */
     500: ErrorResponse
@@ -854,6 +892,12 @@ export type PostSettingsErrors = {
 export type PostSettingsError = PostSettingsErrors[keyof PostSettingsErrors]
 
 export type PostSettingsResponses = {
+    /**
+     * The updated settings.
+     */
+    200: {
+        settings: SettingsResource
+    }
     /**
      * The created settings.
      */

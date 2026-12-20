@@ -1,0 +1,61 @@
+/* NumberInput */
+.number-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.number-field__label {
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+    color: var(--form-label-text);
+}
+
+.number-field__box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.number-field__input {
+    width: 5rem;
+    height: 2.5rem;
+    padding: 0 var(--space-8) 0 calc(var(--space-12) - var(--space-2));
+    border: 2px solid var(--form-border);
+    border-radius: var(--panel-radius);
+    background-color: var(--form-bg);
+    box-shadow: var(--input-shadow);
+    color: var(--form-text);
+    font-size: var(--font-sm);
+    font-variant: small-caps;
+}
+
+.number-field__input:focus {
+    background-color: var(--form-bg-active);
+    border-color: var(--form-border-focus);
+    outline: none;
+}
+
+.number-field--sm .number-field__input {
+    width: 4rem;
+}
+
+.number-field--lg .number-field__input {
+    width: 7rem;
+}
+
+.number-field__input::-webkit-inner-spin-button,
+.number-field__input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.number-field__input[type='number'] {
+    appearance: textfield;
+}
+
+.number-field .error-msg {
+    margin-top: 0;
+}

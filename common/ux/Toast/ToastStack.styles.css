@@ -14,3 +14,33 @@
 .ToastStack > * {
     pointer-events: auto;
 }
+
+.ToastStack__clear {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: var(--space-4);
+    height: 26px;
+    padding: 0 var(--space-8);
+    border: 1px solid var(--black-3);
+    border-radius: var(--radius-full);
+    background-color: var(--black-1);
+    background-image: linear-gradient(145deg, var(--black-1), var(--black-0));
+    box-shadow:
+        2px 2px 5px rgba(0, 0, 0, 0.65),
+        -2px -2px 5px rgba(255, 255, 255, 0.05);
+    color: var(--white-5);
+    cursor: pointer;
+    font-size: var(--font-sm);
+    line-height: 1;
+}
+
+.ToastStack__clear:hover {
+    color: var(--white-1);
+}
+
+.ToastStack__count {
+    color: var(--accent-dark-3);
+    font-family: 'Fira', monospace;
+    font-size: var(--font-2xs);
+}

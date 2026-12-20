@@ -60,15 +60,19 @@ notify({
     message="Failed to load home"
     kind="SERVER"
     status="500 Internal Server Error"
-    detail={'CastError: Cast to ObjectId failed for value "home" at path "_id"'}
+    detail={JSON.stringify(settings, null, 2)}
     isExpanded={isExpanded}
-    onToggle={() => setIsExpanded((current) => !current)}
+    actions={
+        <Button size="sm" variant="secondary" onClick={() => setIsExpanded((current) => !current)}>
+            {isExpanded ? 'Show less' : 'Show more'}
+        </Button>
+    }
 />`,
-        alwaysOpen: `{/* No onToggle, so the detail has no way to hide and is always shown. */}
+        alwaysOpen: `{/* No action flips it, so the detail stays as isExpanded left it. */}
 <Toast.Item
     title="Something went wrong"
     message="Failed to load home"
-    detail={'CastError: Cast to ObjectId failed for value "home" at path "_id"'}
+    detail={JSON.stringify(settings, null, 2)}
 />`,
     },
     Actions: {

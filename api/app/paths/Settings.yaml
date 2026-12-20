@@ -31,7 +31,7 @@ paths:
                                 $ref: '../../common/ErrorResponse.yaml'
         post:
             operationId: postSettings
-            summary: Creates the settings when none exist.
+            summary: Creates or updates the app settings.
             tags:
                 - settings
             security:
@@ -43,6 +43,17 @@ paths:
                         schema:
                             $ref: '../schemas/PostSettingsPayload.yaml'
             responses:
+                '200':
+                    description: The updated settings.
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required:
+                                    - settings
+                                properties:
+                                    settings:
+                                        $ref: '../schemas/SettingsResource.yaml'
                 '201':
                     description: The created settings.
                     content:
@@ -68,12 +79,6 @@ paths:
                                 $ref: '../../common/ErrorResponse.yaml'
                 '403':
                     description: The caller is not an admin.
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '../../common/ErrorResponse.yaml'
-                '409':
-                    description: Settings already exist.
                     content:
                         application/json:
                             schema:

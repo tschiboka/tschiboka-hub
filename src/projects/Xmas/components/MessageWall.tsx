@@ -22,7 +22,7 @@ export const MessageWall = ({ messages }: MessageWallProps) =>
             <Heading>Messaging wall</Heading>
             <Table
                 className="message-wall"
-                data={messages.map(XmasTransformers.toMessageRow)}
+                data={messages.map(XmasTransformers.View.toMessageRow)}
                 columns={MessageWallColumns}
                 rowAriaLabel="Xmas message"
             />

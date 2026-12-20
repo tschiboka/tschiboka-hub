@@ -12,4 +12,9 @@ export type DemoForm = {
     terms: boolean
     framework: string
     language: string
+    duration: number
+    count: number
+    seats: number
+    guests: number
+    features: string[]
 }

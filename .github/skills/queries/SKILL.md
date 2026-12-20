@@ -48,15 +48,15 @@ Between those two points, this skill owns everything: the builder choice, the
 ```text
 Feature/
 ├── Feature.queries.ts        ← this skill
-├── Feature.transformers.ts   ← only when a body needs mapping
+├── Feature.transformers.ts   ← only when a shape needs mapping
 ├── Feature.types.ts
 ├── Feature.tsx
 └── Feature.utils.ts
 ```
 
 `Feature.queries.ts` is the only file this skill creates unconditionally.
-`Feature.transformers.ts` appears only when a form's fields must be mapped onto a
-different API payload.
+`Feature.transformers.ts` appears only when a shape needs mapping — a request body
+from form values, a resource to form fields or view rows, or a document to a resource.
 
 ## Rules
 
@@ -98,7 +98,7 @@ different API payload.
 2. Pick the builder — `FeatureQuery` for a body, `RequestBuilder` otherwise.
 3. Read the token inside the hook and attach it the way that builder takes it. Omit it for a public read.
 4. Set the hook's defaults — messages, invalidation, retry, `staleTime` — and spread the caller's options last so every one is overridable.
-5. If the body is not the mutation variable, add `Feature.transformers.ts` and map it there.
+5. If a value needs mapping, add `Feature.transformers.ts` and map it there.
 6. Type the result and the error: `AxiosResponse<T>` or `T`, and `AxiosError<ErrorResponse>`.
 7. Export the hooks on a single `<Feature>Queries` object — verbs at the top level, sub-resources nested.
 
@@ -123,16 +123,25 @@ Rules:
 ### `Feature.transformers.ts`
 
 Naming convention: `<Feature>.transformers.ts`, beside the queries file.
-Return type: a `<Feature>Transformers` object from `ClientTransformers`,
-holding one verb per request the feature makes.
+Return type: a `<Feature>Transformers` object from `Transformer.Create`, grouped under
+the four categories — the key names the output, the leaf names the conversion.
 Example: [`Feature.transformers.ts`](./Feature.transformers.ts)
 Rules:
 
-- Only exists when a body needs mapping — never create one pre-emptively.
-- Build it with `ClientTransformers` from `@common-utils` — never a hand-rolled object.
+- Only exists when a shape needs mapping — never create one pre-emptively.
+- Build it with `Transformer.Create` from `@common-utils` — never a hand-rolled object.
 - The mapping lives here, never inline in the queries file.
+- Four categories, nothing else:
+    - `Resource` — a stored document to the API resource (server side)
+    - `Form` — an API resource to the form's field values
+    - `View` — an API resource to the rows or options a component renders
+    - `Request` — form values or component state to the request body or query
+- A leaf is named for what it produces: `to<Result>` — `toOptions`, `toMessageRow`,
+  `toGet`, `toPost`. It never repeats the category and never starts with `from`.
+- `Request` leaves are HTTP verbs only: `toGet`, `toPost`, `toPut`, `toPatch`,
+  `toDelete`. Only the verbs the feature uses are declared — a missing verb fails to compile.
+- Each leaf keeps its own input and output types, so a feature's `toGet` and `toPost` may take different shapes.
+- On the server, an App feature's `Resource` leaf delegates to `Transformer.Resource.toResource<T>(doc)`;
+  a service never calls `toResource` itself. Word Duel Arena is the one exception.
 - `FeatureQuery.Post<TRequest, TResponse>` takes the mutation variable **as** the body — there is no seam for a transform. Reaching into `request.Post(...).mutationFn` casts into builder internals; overriding `mutationFn` in the options replaces the request with a no-op. Both produce working-looking code that silently corrupts the request.
-- One verb per request, named for the verb: `Post`, `Patch`, `Get`.
-- All five verbs come back, always. One the caller did not supply throws when called,
-  naming itself — so the surface is complete and nothing is mapped by the wrong rule.
-- The hook stays typed on the form; each verb returns that request's payload.
+- The hook stays typed on the form; each leaf returns that request's payload.

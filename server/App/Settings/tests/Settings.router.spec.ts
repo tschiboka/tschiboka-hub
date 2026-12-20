@@ -46,4 +46,47 @@ describe('SettingsRouter', () => {
         expect(status).toBe(Server.HttpStatus.FORBIDDEN)
         expect(body).toEqual({ message: ApiMessage.forbidden() })
     })
+
+    it('should create the settings when none exist yet', async () => {
+        const { status, body } = await ServerTest.Serve.request(
+            createApp(),
+            '/api/settings',
+            'POST',
+            { 'x-auth-token': buildToken(true) },
+            SettingsMocks.valid.build(),
+        )
+
+        expect(status).toBe(Server.HttpStatus.CREATED)
+        expect(body).toMatchObject({ settings: { maxUsers: 2 } })
+    })
+
+    it('should update the settings when they already exist', async () => {
+        await ServerTest.Set.settings()
+
+        const { status } = await ServerTest.Serve.request(
+            createApp(),
+            '/api/settings',
+            'POST',
+            { 'x-auth-token': buildToken(true) },
+            SettingsMocks.valid.setValue('maxUsers', 5).build(),
+        )
+
+        expect(status).toBe(Server.HttpStatus.OK)
+    })
+
+    it('should refuse a user ceiling below the current user count', async () => {
+        await ServerTest.Set.user({ userName: 'first', email: 'first@example.com' })
+        await ServerTest.Set.user({ userName: 'second', email: 'second@example.com' })
+
+        const { status, body } = await ServerTest.Serve.request(
+            createApp(),
+            '/api/settings',
+            'POST',
+            { 'x-auth-token': buildToken(true) },
+            SettingsMocks.valid.setValue('maxUsers', 1).build(),
+        )
+
+        expect(status).toBe(Server.HttpStatus.BAD_REQUEST)
+        expect(body).toMatchObject({ message: 'Cannot set below the 2 users already registered' })
+    })
 })

@@ -1,0 +1,75 @@
+/* Info */
+.info {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    margin-left: var(--space-4);
+    vertical-align: super;
+    font-size: var(--font-xs);
+    line-height: 1;
+    color: var(--black-5);
+    cursor: help;
+}
+
+.info svg {
+    display: block;
+}
+
+.info:hover,
+.info[aria-expanded='true'] {
+    color: var(--accent-dark-1);
+}
+
+.info:focus-visible {
+    outline: 2px solid var(--form-focus-ring);
+    outline-offset: 2px;
+}
+
+/* The line the i opens: icon and text, the width of what it explains. */
+.info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+    box-sizing: border-box;
+    width: 100%;
+    margin: var(--space-8) 0 0;
+    padding: var(--space-8) var(--space-12);
+    background-color: var(--black-1);
+    border: 2px solid var(--black-x);
+    border-radius: var(--panel-radius);
+    font-size: var(--font-xs);
+    font-variant: normal;
+    color: var(--white-5);
+    line-height: 1.4;
+}
+
+.info-note > svg {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--black-5);
+}
+
+.info-note__close {
+    all: unset;
+    flex: none;
+    display: inline-flex;
+    margin-top: calc((1.4 * var(--font-xs) - var(--font-sm)) / 2);
+    margin-left: auto;
+    font-size: var(--font-sm);
+    line-height: 1;
+    color: var(--black-5);
+    cursor: pointer;
+}
+
+.info-note__close svg {
+    display: block;
+}
+
+.info-note__close:hover {
+    color: var(--accent-dark-1);
+}
+
+.info-note__close:focus-visible {
+    outline: 2px solid var(--form-focus-ring);
+    outline-offset: 2px;
+}

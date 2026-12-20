@@ -38,7 +38,7 @@ export const DataSection = ({ title, data, icon }: DataSectionProps) => (
         </div>
         <Table
             style={BreakdownPreviewStyles.table.style}
-            data={BreakdownPreviewTransformers.toRows(data)}
+            data={BreakdownPreviewTransformers.View.toRows(data)}
             columns={BreakdownPreviewColumns}
             emptyState="No data today"
             rowAriaLabel={title}

@@ -1,12 +1,14 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
 import { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { Code, CodeText, Form, Heading, Main, Paragraph, Section } from '@common-ux'
 import { Screen } from '@shared-components/Screen/Screen'
 import { PageSideMenu } from '@shared-components/PageSideMenu'
 import { FormsCode } from './Forms.code'
+import { FormsConstants } from './Forms.constants'
 import { FormsDefaults } from './Forms.defaults'
 import { FormsOptions } from './Forms.options'
+import { AllFieldsDemo, AllFieldsInfoDemo } from './Forms.demos'
 import { StoryNav } from '../StoryNav'
 import type { DemoForm } from './Forms.types'
 
@@ -21,7 +23,7 @@ type FormsProps = { path: string }
  */
 export const Forms = ({ path }: FormsProps) => {
     const { defaults } = FormsDefaults
-    const { frameworkOptions, languageOptions } = FormsOptions
+    const { frameworkOptions } = FormsOptions
     const { control, setValue } = useForm<DemoForm>({ defaultValues: defaults })
     const [revealPassword, setRevealPassword] = useState(false)
 
@@ -48,6 +50,11 @@ export const Forms = ({ path }: FormsProps) => {
             terms: true,
             framework: 'React',
             language: 'TypeScript',
+            duration: FormsConstants.durationTotals.thirtyMinutes,
+            count: 42,
+            seats: 25,
+            guests: 3,
+            features: ['alpha', 'beta'],
         },
     })
 
@@ -68,6 +75,11 @@ export const Forms = ({ path }: FormsProps) => {
             terms: true,
             framework: 'React',
             language: 'TypeScript',
+            duration: FormsConstants.durationTotals.thirtyMinutes,
+            count: 42,
+            seats: 25,
+            guests: 3,
+            features: ['alpha', 'beta'],
         },
     })
 
@@ -84,7 +96,20 @@ export const Forms = ({ path }: FormsProps) => {
             terms: true,
             framework: 'React',
             language: 'TypeScript',
+            duration: FormsConstants.durationTotals.thirtyMinutes,
+            count: 42,
+            seats: 25,
+            guests: 3,
+            features: ['alpha', 'beta'],
         },
+    })
+
+    const { control: numberOptionsControl } = useForm<DemoForm>({
+        defaultValues: { ...defaults, count: 10 },
+    })
+
+    const { control: numberIncrementControl } = useForm<DemoForm>({
+        defaultValues: { ...defaults, guests: 3 },
     })
 
     useEffect(() => {
@@ -98,6 +123,11 @@ export const Forms = ({ path }: FormsProps) => {
         setError('terms', { message: 'You must agree' })
         setError('framework', { message: 'Please select a framework' })
         setError('language', { message: 'Please select a language' })
+        setError('duration', { message: 'Duration must be at least 30 minutes' })
+        setError('count', { message: 'Must be at least 1' })
+        setError('seats', { message: 'Please choose a count' })
+        setError('guests', { message: 'Must be at least 1' })
+        setError('features', { message: 'Add at least one feature' })
 
         setErrorFilled('name', { message: 'Name already taken' })
         setErrorFilled('email', { message: 'Invalid email format' })
@@ -109,6 +139,11 @@ export const Forms = ({ path }: FormsProps) => {
         setErrorFilled('terms', { message: 'Cannot proceed' })
         setErrorFilled('framework', { message: 'Unsupported framework' })
         setErrorFilled('language', { message: 'Unsupported language' })
+        setErrorFilled('duration', { message: 'Duration exceeds the maximum' })
+        setErrorFilled('count', { message: 'Exceeds the maximum' })
+        setErrorFilled('seats', { message: 'This count is not allowed' })
+        setErrorFilled('guests', { message: 'Too many guests' })
+        setErrorFilled('features', { message: 'Duplicate feature' })
     }, [setError, setErrorFilled])
 
     return (
@@ -153,6 +188,21 @@ export const Forms = ({ path }: FormsProps) => {
                         border and highlights on focus-within.
                     </Paragraph>
                     <Code language="tsx" content={FormsCode.Layout.fieldset} />
+                    <Heading as="h3">Fieldset legend</Heading>
+                    <Paragraph>
+                        Give <CodeText>Form.Fieldset</CodeText> a <CodeText>label</CodeText> and it
+                        names the whole group with a small legend, sized and coloured like a section
+                        header. Fieldsets nest inside it.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="Well">
+                        <Form.Fieldset label="Users">
+                            <Form.Fieldset>
+                                <Form.Label for="name">Name</Form.Label>
+                                <Form.Input name="name" control={control} type="text" />
+                            </Form.Fieldset>
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Layout.legend} />
                     <Heading as="h3">Form.Label</Heading>
                     <Paragraph>
                         A styled <CodeText>&lt;label&gt;</CodeText> with a <CodeText>for</CodeText>{' '}
@@ -160,8 +210,167 @@ export const Forms = ({ path }: FormsProps) => {
                         fieldset is focused.
                     </Paragraph>
                     <Code language="tsx" content={FormsCode.Layout.label} />
+                    <Heading as="h3">Required fields</Heading>
+                    <Paragraph>
+                        Any field that draws its own label — and <CodeText>Form.Label</CodeText>{' '}
+                        itself — takes <CodeText>required</CodeText> and wears a small star after
+                        its name.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="Required demo">
+                        <Form.Fieldset label="Users">
+                            <Form.Fieldset>
+                                <Form.Label for="name" required>
+                                    Name
+                                </Form.Label>
+                                <Form.Input name="name" control={control} type="text" />
+                            </Form.Fieldset>
+                            <Form.Fieldset>
+                                <Form.NumberIncrement
+                                    name="guests"
+                                    control={numberIncrementControl}
+                                    label="Guests"
+                                    required
+                                    min={1}
+                                    max={100}
+                                />
+                            </Form.Fieldset>
+                            <Form.Fieldset>
+                                <Form.FieldArray
+                                    name="features"
+                                    control={filledControl}
+                                    label="Features"
+                                    required
+                                    placeholder="feature-name"
+                                />
+                            </Form.Fieldset>
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Layout.required} />
+                    <Heading as="h3">Field info</Heading>
+                    <Paragraph>
+                        <CodeText>Form</CodeText>, <CodeText>Form.Fieldset</CodeText>, a field that
+                        draws its own label and <CodeText>Form.Label</CodeText> all take an optional{' '}
+                        <CodeText>info</CodeText>: a small <CodeText>i</CodeText> whose line opens
+                        on click. The form's own <CodeText>i</CodeText> sits at its head and swaps
+                        for a line with a close button.
+                    </Paragraph>
+                    <Form
+                        autoComplete="off"
+                        ariaLabel="Info demo"
+                        info="Settings apply to every visitor until they are saved. Every open session picks a change up on its next request."
+                    >
+                        <Form.Fieldset
+                            label="Users"
+                            info="Who may join the app. Members are counted against the maximum set below, and invitations already sent still go through."
+                        >
+                            <Form.Fieldset>
+                                <Form.Label
+                                    for="name"
+                                    info="Shown on the profile and in mentions. Between 3 and 30 characters, letters and spaces only."
+                                >
+                                    Name
+                                </Form.Label>
+                                <Form.Input name="name" control={control} type="text" />
+                            </Form.Fieldset>
+                            <Form.Fieldset>
+                                <Controller
+                                    name="count"
+                                    control={numberOptionsControl}
+                                    render={({ field, fieldState }) => (
+                                        <Form.NumberOptions
+                                            value={field.value}
+                                            onChange={field.onChange}
+                                            options={FormsConstants.numberOptions}
+                                            label="Max users"
+                                            min={1}
+                                            max={10000}
+                                            placeholder="0"
+                                            info="How many accounts may exist at once. Lowering it below the current count does not remove anyone already registered."
+                                            error={fieldState.error?.message}
+                                        />
+                                    )}
+                                />
+                            </Form.Fieldset>
+                            <Form.Fieldset>
+                                <Form.NumberInput
+                                    name="seats"
+                                    control={control}
+                                    label="Seats"
+                                    min={1}
+                                    max={50}
+                                    placeholder="0"
+                                    info="Between 1 and 50. Seats are billed monthly and can be lowered at any time."
+                                />
+                            </Form.Fieldset>
+                            <Form.Fieldset>
+                                <Form.NumberIncrement
+                                    name="guests"
+                                    control={numberIncrementControl}
+                                    label="Guests"
+                                    info="Between 1 and 100. Guests see the same screens as members but cannot change settings or invite anyone else."
+                                    min={1}
+                                    max={100}
+                                />
+                            </Form.Fieldset>
+                            <Form.Fieldset>
+                                <Form.FieldArray
+                                    name="features"
+                                    control={filledControl}
+                                    label="Features"
+                                    info="Each name is 5 to 20 characters and must be unique. Features are listed in the order they are added."
+                                    placeholder="feature-name"
+                                />
+                            </Form.Fieldset>
+                        </Form.Fieldset>
+                        <Form.Fieldset
+                            label="Sessions"
+                            info="Applies to every session once it is renewed. Sessions already open keep the values they started with."
+                        >
+                            <Form.Fieldset>
+                                <Form.Duration
+                                    name="duration"
+                                    control={control}
+                                    units={FormsConstants.durationUnits.token}
+                                    label="Token expiry"
+                                    info="Counted from the last request the session made. A value of 0 ends the session immediately."
+                                />
+                            </Form.Fieldset>
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Layout.info} />
+                    <Heading as="h3">Form.Separator</Heading>
+                    <Paragraph>
+                        A thin rule dividing one group of fields from the next, lined up with the
+                        fieldsets around it.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="Separator demo">
+                        <Form.Fieldset label="Users">
+                            <Form.Fieldset>
+                                <Form.NumberInput
+                                    name="count"
+                                    control={control}
+                                    label="Max users"
+                                    min={1}
+                                    max={10000}
+                                    placeholder="0"
+                                />
+                            </Form.Fieldset>
+                        </Form.Fieldset>
+                        <Form.Separator />
+                        <Form.Fieldset label="Sessions">
+                            <Form.Fieldset>
+                                <Form.Duration
+                                    name="duration"
+                                    control={control}
+                                    units={FormsConstants.durationUnits.token}
+                                    label="Session token expiry"
+                                />
+                            </Form.Fieldset>
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Layout.separator} />
                 </Section>
-                {/* ─── TEXT INPUTS ─── */}
+                {/* --- TEXT INPUTS --- */}
                 <Section>
                     <Heading as="h2" id="text-inputs">
                         Text Inputs
@@ -179,7 +388,7 @@ export const Forms = ({ path }: FormsProps) => {
                                 name="name"
                                 control={control}
                                 type="text"
-                                placeholder="Enter name…"
+                                placeholder="Enter name..."
                             />
                         </Form.Fieldset>
                     </Form>
@@ -235,7 +444,7 @@ export const Forms = ({ path }: FormsProps) => {
                             <Form.TextArea
                                 name="bio"
                                 control={control}
-                                placeholder="Tell us about yourself…"
+                                placeholder="Tell us about yourself..."
                             />
                         </Form.Fieldset>
                         <Form.Fieldset>
@@ -243,7 +452,7 @@ export const Forms = ({ path }: FormsProps) => {
                             <Form.TextArea
                                 name="description"
                                 control={control}
-                                placeholder="Describe the item…"
+                                placeholder="Describe the item..."
                                 maxLength={255}
                                 rows={5}
                             />
@@ -253,7 +462,7 @@ export const Forms = ({ path }: FormsProps) => {
                     <Code language="tsx" content={FormsCode.TextInputs.textareaMax} />
                     <Code language="tsx" content={FormsCode.TextInputs.types} />
                 </Section>
-                {/* ─── DATE PICKERS ─── */}
+                {/* --- DATE PICKERS --- */}
                 <Section>
                     <Heading as="h2" id="date-pickers">
                         Date Pickers
@@ -286,7 +495,277 @@ export const Forms = ({ path }: FormsProps) => {
                     <Code language="tsx" content={FormsCode.DatePickers.customWithMinMax} />
                     <Code language="tsx" content={FormsCode.DatePickers.features} />
                 </Section>
-                {/* ─── SELECTION ─── */}
+                {/* --- NUMBER INPUT --- */}
+                <Section>
+                    <Heading as="h2" id="number-input">
+                        NumberInput
+                    </Heading>
+                    <Paragraph>
+                        <CodeText>Form.NumberInput</CodeText> takes whole numbers only, held inside
+                        its bounds as the reader types, with no spinner arrows. It comes in three
+                        sizes, <CodeText>md</CodeText> by default.
+                    </Paragraph>
+                    <Heading as="h3">Basic</Heading>
+                    <Paragraph>
+                        With <CodeText>min</CodeText> and <CodeText>max</CodeText> set, the field
+                        refuses anything outside them.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="NumberInput basic demo">
+                        <Form.Fieldset>
+                            <Form.NumberInput
+                                name="count"
+                                control={control}
+                                label="Max users"
+                                min={1}
+                                max={10000}
+                                placeholder="0"
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberInput.basic} />
+                    <Heading as="h3">Sizes</Heading>
+                    <Paragraph>
+                        <CodeText>sm</CodeText>, <CodeText>md</CodeText>, <CodeText>lg</CodeText>.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="NumberInput sizes demo">
+                        <Form.Fieldset>
+                            <Form.NumberInput
+                                name="count"
+                                control={control}
+                                label="Small"
+                                size="sm"
+                                min={0}
+                                max={99}
+                            />
+                        </Form.Fieldset>
+                        <Form.Fieldset>
+                            <Form.NumberInput
+                                name="count"
+                                control={control}
+                                label="Medium"
+                                min={0}
+                                max={99}
+                            />
+                        </Form.Fieldset>
+                        <Form.Fieldset>
+                            <Form.NumberInput
+                                name="count"
+                                control={control}
+                                label="Large"
+                                size="lg"
+                                min={0}
+                                max={99}
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberInput.sizes} />
+                    <Heading as="h3">Disabled</Heading>
+                    <Form autoComplete="off" ariaLabel="NumberInput disabled demo">
+                        <Form.Fieldset>
+                            <Form.NumberInput
+                                name="count"
+                                control={filledControl}
+                                label="Disabled"
+                                min={0}
+                                max={99}
+                                disabled
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberInput.disabled} />
+                </Section>
+                {/* --- NUMBER OPTIONS --- */}
+                <Section>
+                    <Heading as="h2" id="number-options">
+                        NumberOptions
+                    </Heading>
+                    <Paragraph>
+                        <CodeText>Form.NumberOptions</CodeText> is the same count box with a
+                        dropdown of allowed counts: the value is the caller's, so a{' '}
+                        <CodeText>Controller</CodeText> binds it to the form. A count can be typed
+                        or picked from the chevron's list.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="NumberOptions demo">
+                        <Form.Fieldset>
+                            <Controller
+                                name="count"
+                                control={numberOptionsControl}
+                                render={({ field, fieldState }) => (
+                                    <Form.NumberOptions
+                                        value={field.value}
+                                        onChange={field.onChange}
+                                        options={FormsConstants.numberOptions}
+                                        label="Max users"
+                                        min={1}
+                                        max={10000}
+                                        placeholder="0"
+                                        error={fieldState.error?.message}
+                                    />
+                                )}
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberOptions.basic} />
+                </Section>
+                {/* --- NUMBER INCREMENT --- */}
+                <Section>
+                    <Heading as="h2" id="number-increment">
+                        NumberIncrement
+                    </Heading>
+                    <Paragraph>
+                        <CodeText>Form.NumberIncrement</CodeText> is the count box with a minus and
+                        a plus beside it: each button steps the count by one and goes dead on the
+                        bound it would cross.
+                    </Paragraph>
+                    <Heading as="h3">Basic</Heading>
+                    <Form autoComplete="off" ariaLabel="NumberIncrement basic demo">
+                        <Form.Fieldset>
+                            <Form.NumberIncrement
+                                name="guests"
+                                control={numberIncrementControl}
+                                label="Guests"
+                                min={1}
+                                max={100}
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberIncrement.basic} />
+                    <Heading as="h3">Sizes</Heading>
+                    <Paragraph>
+                        <CodeText>sm</CodeText>, <CodeText>md</CodeText>, <CodeText>lg</CodeText>.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="NumberIncrement sizes demo">
+                        <Form.Fieldset>
+                            <Form.NumberIncrement
+                                name="guests"
+                                control={numberIncrementControl}
+                                label="Small"
+                                size="sm"
+                                min={0}
+                                max={99}
+                            />
+                        </Form.Fieldset>
+                        <Form.Fieldset>
+                            <Form.NumberIncrement
+                                name="guests"
+                                control={numberIncrementControl}
+                                label="Medium"
+                                min={0}
+                                max={99}
+                            />
+                        </Form.Fieldset>
+                        <Form.Fieldset>
+                            <Form.NumberIncrement
+                                name="guests"
+                                control={numberIncrementControl}
+                                label="Large"
+                                size="lg"
+                                min={0}
+                                max={99}
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberIncrement.sizes} />
+                    <Heading as="h3">Disabled</Heading>
+                    <Form autoComplete="off" ariaLabel="NumberIncrement disabled demo">
+                        <Form.Fieldset>
+                            <Form.NumberIncrement
+                                name="guests"
+                                control={numberIncrementControl}
+                                label="Disabled"
+                                min={0}
+                                max={99}
+                                disabled
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.NumberIncrement.disabled} />
+                </Section>
+                {/* --- DURATION --- */}
+                <Section>
+                    <Heading as="h2" id="duration">
+                        Duration
+                    </Heading>
+                    <Paragraph>
+                        <CodeText>Form.Duration</CodeText> splits a millisecond total across the
+                        units it is allowed to use, adding them back up as the reader types. Units
+                        run from year (365 days) down to millisecond, with month fixed at 30 days.
+                    </Paragraph>
+                    <Heading as="h3">All Units</Heading>
+                    <Paragraph>Every unit allowed, starting from zero.</Paragraph>
+                    <Form autoComplete="off" ariaLabel="Duration all units demo">
+                        <Form.Fieldset>
+                            <Form.Duration
+                                name="duration"
+                                control={control}
+                                units={FormsConstants.durationUnits.all}
+                                label="All units"
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Duration.all} />
+                    <Heading as="h3">Day, Hour and Minute</Heading>
+                    <Paragraph>
+                        The token expiry set, prefilled with 30 minutes on the filled form.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="Duration token demo">
+                        <Form.Fieldset>
+                            <Form.Duration
+                                name="duration"
+                                control={filledControl}
+                                units={FormsConstants.durationUnits.token}
+                                label="Token expiry"
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Duration.token} />
+                    <Heading as="h3">Hour and Minute</Heading>
+                    <Paragraph>The hour and minute set over the same 30 minute value.</Paragraph>
+                    <Form autoComplete="off" ariaLabel="Duration hour and minute demo">
+                        <Form.Fieldset>
+                            <Form.Duration
+                                name="duration"
+                                control={filledControl}
+                                units={FormsConstants.durationUnits.heartbeat}
+                                label="Hour and minute"
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Duration.hourMinute} />
+                    <Heading as="h3">Single Unit and Style</Heading>
+                    <Paragraph>
+                        One unit only, with <CodeText>style</CodeText> narrowing the field.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="Duration single unit demo">
+                        <Form.Fieldset>
+                            <Form.Duration
+                                name="duration"
+                                control={control}
+                                units={FormsConstants.durationUnits.single}
+                                label="Single unit"
+                                style={{ maxWidth: '30rem' }}
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Duration.single} />
+                    <Heading as="h3">Without a Label</Heading>
+                    <Paragraph>
+                        With no <CodeText>label</CodeText>, <CodeText>ariaLabel</CodeText> names the
+                        group and prefixes each input.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="Duration without label demo">
+                        <Form.Fieldset>
+                            <Form.Duration
+                                name="duration"
+                                control={control}
+                                units={FormsConstants.durationUnits.heartbeat}
+                                ariaLabel="Uptime"
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.Duration.ariaOnly} />
+                </Section>
+                {/* --- SELECTION --- */}
                 <Section>
                     <Heading as="h2" id="selection">
                         Selection
@@ -358,7 +837,42 @@ export const Forms = ({ path }: FormsProps) => {
                     <Code language="tsx" content={FormsCode.Selection.search} />
                     <Code language="tsx" content={FormsCode.Selection.searchIcons} />
                 </Section>
-                {/* ─── ACTIONS ─── */}
+                {/* --- FIELD ARRAY --- */}
+                <Section>
+                    <Heading as="h2" id="field-array">
+                        FieldArray
+                    </Heading>
+                    <Paragraph>
+                        <CodeText>Form.FieldArray</CodeText> grows and edits a list of names in
+                        place: one row per name with its trash, and a trailing empty row whose{' '}
+                        <CodeText>+</CodeText> or Enter appends what is typed.
+                    </Paragraph>
+                    <Form autoComplete="off" ariaLabel="FieldArray demo">
+                        <Form.Fieldset>
+                            <Form.FieldArray
+                                name="features"
+                                control={filledControl}
+                                label="Enabled features"
+                                placeholder="feature-name"
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.FieldArray.basic} />
+                    <Heading as="h3">Disabled</Heading>
+                    <Form autoComplete="off" ariaLabel="FieldArray disabled demo">
+                        <Form.Fieldset>
+                            <Form.FieldArray
+                                name="features"
+                                control={filledControl}
+                                label="Enabled features"
+                                placeholder="feature-name"
+                                disabled
+                            />
+                        </Form.Fieldset>
+                    </Form>
+                    <Code language="tsx" content={FormsCode.FieldArray.disabled} />
+                </Section>
+                {/* --- ACTIONS --- */}
                 <Section>
                     <Heading as="h2" id="actions">
                         Actions
@@ -380,330 +894,68 @@ export const Forms = ({ path }: FormsProps) => {
                     <Code language="tsx" content={FormsCode.Actions.disabled} />
                     <Code language="tsx" content={FormsCode.Actions.group} />
                 </Section>
-                {/* ─── ALL INPUTS: EMPTY ─── */}
+                {/* --- ALL INPUTS: EMPTY --- */}
                 <Section>
                     <Heading as="h2" id="all-inputs-empty">
-                        All Inputs — Empty
+                        All Inputs Empty
                     </Heading>
                     <Form autoComplete="off" ariaLabel="All inputs empty">
-                        <Form.Fieldset>
-                            <Form.Label for="name">Name</Form.Label>
-                            <Form.Input
-                                name="name"
-                                control={control}
-                                type="text"
-                                placeholder="Enter name…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="email">Email</Form.Label>
-                            <Form.Input
-                                name="email"
-                                control={control}
-                                type="email"
-                                autoComplete="one-time-code"
-                                placeholder="Enter email…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="password">Password</Form.Label>
-                            <Form.Input
-                                name="password"
-                                control={control}
-                                type="password"
-                                autoComplete="one-time-code"
-                                placeholder="Enter password…"
-                                addRevealPasswordIcon
-                                revealPassword={revealPassword}
-                                setRevealPassword={setRevealPassword}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dob">Date of Birth</Form.Label>
-                            <Form.DateInput name="dob" control={control} />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dobNative">Date (Native)</Form.Label>
-                            <Form.Input name="dobNative" control={control} type="date" />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="bio">Bio</Form.Label>
-                            <Form.TextArea
-                                name="bio"
-                                control={control}
-                                placeholder="Tell us about yourself…"
-                                maxLength={200}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.RadioGroup label="Role" htmlFor="role">
-                                <Form.RadioButton
-                                    name="role"
-                                    control={control}
-                                    value="admin"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleAdmin">Admin</Form.Label>
-                                <Form.RadioButton
-                                    name="role"
-                                    control={control}
-                                    value="user"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleUser">User</Form.Label>
-                            </Form.RadioGroup>
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Checkbox
-                                name="terms"
-                                control={control}
-                                label="I agree to the terms"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="framework">Framework</Form.Label>
-                            <Form.SearchInput
-                                name="framework"
-                                control={control}
-                                options={frameworkOptions}
-                                placeholder="Select framework"
-                                highlightMatch
-                                buttonIcon="arrow"
-                                onSelect={(option) => setValue('framework', option.label)}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="language">Language</Form.Label>
-                            <Form.SearchInput
-                                name="language"
-                                control={control}
-                                options={languageOptions}
-                                placeholder="Search language"
-                                highlightMatch
-                                onSelect={(option) => setValue('language', option.label)}
-                            />
-                        </Form.Fieldset>
+                        <AllFieldsDemo control={control} onPick={setValue} />
                         <Form.ButtonGroup>
                             <Form.Button variant="secondary">Cancel</Form.Button>
                             <Form.Button type="submit">Submit</Form.Button>
                         </Form.ButtonGroup>
                     </Form>
                 </Section>
-                {/* ─── ALL INPUTS: WITH VALUES ─── */}
+                {/* --- ALL INPUTS: WITH VALUES --- */}
                 <Section>
                     <Heading as="h2" id="all-inputs-with-values">
-                        All Inputs — With Values
+                        All Inputs With Values
                     </Heading>
                     <Form autoComplete="off" ariaLabel="All inputs filled">
-                        <Form.Fieldset>
-                            <Form.Label for="name">Name</Form.Label>
-                            <Form.Input
-                                name="name"
-                                control={filledControl}
-                                type="text"
-                                placeholder="Enter name…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="email">Email</Form.Label>
-                            <Form.Input
-                                name="email"
-                                control={filledControl}
-                                type="email"
-                                autoComplete="one-time-code"
-                                placeholder="Enter email…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="password">Password</Form.Label>
-                            <Form.Input
-                                name="password"
-                                control={filledControl}
-                                type="password"
-                                autoComplete="one-time-code"
-                                placeholder="Enter password…"
-                                addRevealPasswordIcon
-                                revealPassword={revealPassword}
-                                setRevealPassword={setRevealPassword}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dob">Date of Birth</Form.Label>
-                            <Form.DateInput name="dob" control={filledControl} />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dobNative">Date (Native)</Form.Label>
-                            <Form.Input name="dobNative" control={filledControl} type="date" />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="bio">Bio</Form.Label>
-                            <Form.TextArea
-                                name="bio"
-                                control={filledControl}
-                                placeholder="Tell us about yourself…"
-                                maxLength={200}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.RadioGroup label="Role" htmlFor="role">
-                                <Form.RadioButton
-                                    name="role"
-                                    control={filledControl}
-                                    value="admin"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleAdmin">Admin</Form.Label>
-                                <Form.RadioButton
-                                    name="role"
-                                    control={filledControl}
-                                    value="user"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleUser">User</Form.Label>
-                            </Form.RadioGroup>
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Checkbox
-                                name="terms"
-                                control={filledControl}
-                                label="I agree to the terms"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="framework">Framework</Form.Label>
-                            <Form.SearchInput
-                                name="framework"
-                                control={filledControl}
-                                options={frameworkOptions}
-                                placeholder="Select framework"
-                                buttonIcon="arrow"
-                                onSelect={(option) => setFilledValue('framework', option.label)}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="language">Language</Form.Label>
-                            <Form.SearchInput
-                                name="language"
-                                control={filledControl}
-                                options={languageOptions}
-                                placeholder="Search language"
-                                highlightMatch
-                                onSelect={(option) => setFilledValue('language', option.label)}
-                            />
-                        </Form.Fieldset>
+                        <AllFieldsDemo control={filledControl} onPick={setFilledValue} />
                         <Form.ButtonGroup>
                             <Form.Button variant="secondary">Cancel</Form.Button>
                             <Form.Button type="submit">Submit</Form.Button>
                         </Form.ButtonGroup>
                     </Form>
                 </Section>
-                {/* ─── ERROR STATES: EMPTY ─── */}
+                {/* --- ALL INPUTS: WITH VALUES AND INFO --- */}
+                <Section>
+                    <Heading as="h2" id="all-inputs-with-values-and-info">
+                        All Inputs With Values And Info
+                    </Heading>
+                    <Paragraph>
+                        The filled form again with <CodeText>info</CodeText> on every legend, label
+                        and control — the reminder that a new field ships with its guidance.
+                    </Paragraph>
+                    <Form
+                        autoComplete="off"
+                        ariaLabel="All inputs with info"
+                        info="Every legend, label and control here carries its own guidance — click the i to open it, and the × to close it."
+                    >
+                        <AllFieldsInfoDemo control={filledControl} onPick={setFilledValue} />
+                        <Form.ButtonGroup>
+                            <Form.Button variant="secondary">Cancel</Form.Button>
+                            <Form.Button type="submit">Submit</Form.Button>
+                        </Form.ButtonGroup>
+                    </Form>
+                </Section>
+                {/* --- ERROR STATES: EMPTY --- */}
                 <Section>
                     <Heading as="h2" id="error-states-empty">
-                        Error States — Empty
+                        Error States Empty
                     </Heading>
                     <Paragraph>
                         Error messages float on the input border, replacing the character counter on
                         textareas.
                     </Paragraph>
                     <Form autoComplete="off" ariaLabel="Error states empty">
-                        <Form.Fieldset>
-                            <Form.Label for="name">Name</Form.Label>
-                            <Form.Input
-                                name="name"
-                                control={errorControl}
-                                type="text"
-                                placeholder="Enter name…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="email">Email</Form.Label>
-                            <Form.Input
-                                name="email"
-                                control={errorControl}
-                                type="email"
-                                autoComplete="one-time-code"
-                                placeholder="Enter email…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="password">Password</Form.Label>
-                            <Form.Input
-                                name="password"
-                                control={errorControl}
-                                type="password"
-                                autoComplete="one-time-code"
-                                placeholder="Enter password…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dob">Date of Birth</Form.Label>
-                            <Form.DateInput name="dob" control={errorControl} />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dobNative">Date (Native)</Form.Label>
-                            <Form.Input name="dobNative" control={errorControl} type="date" />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="bio">Bio</Form.Label>
-                            <Form.TextArea
-                                name="bio"
-                                control={errorControl}
-                                placeholder="Tell us about yourself…"
-                                maxLength={200}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.RadioGroup
-                                label="Role"
-                                htmlFor="role"
-                                error="Please select a role"
-                            >
-                                <Form.RadioButton
-                                    name="role"
-                                    control={errorControl}
-                                    value="admin"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleAdmin">Admin</Form.Label>
-                                <Form.RadioButton
-                                    name="role"
-                                    control={errorControl}
-                                    value="user"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleUser">User</Form.Label>
-                            </Form.RadioGroup>
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Checkbox
-                                name="terms"
-                                control={errorControl}
-                                label="I agree to the terms"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="framework">Framework</Form.Label>
-                            <Form.SearchInput
-                                name="framework"
-                                control={errorControl}
-                                options={frameworkOptions}
-                                placeholder="Select framework"
-                                buttonIcon="arrow"
-                                onSelect={(option) => setErrorValue('framework', option.label)}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="language">Language</Form.Label>
-                            <Form.SearchInput
-                                name="language"
-                                control={errorControl}
-                                options={languageOptions}
-                                placeholder="Search language"
-                                highlightMatch
-                                onSelect={(option) => setErrorValue('language', option.label)}
-                            />
-                        </Form.Fieldset>
+                        <AllFieldsDemo
+                            control={errorControl}
+                            onPick={setErrorValue}
+                            roleError="Please select a role"
+                        />
                         <Form.ButtonGroup>
                             <Form.Button variant="secondary">Cancel</Form.Button>
                             <Form.Button type="submit">Submit</Form.Button>
@@ -711,117 +963,24 @@ export const Forms = ({ path }: FormsProps) => {
                     </Form>
                     <Code language="tsx" content={FormsCode.ErrorStates.demo} />
                 </Section>
-                {/* ─── ERROR STATES: WITH VALUES ─── */}
+                {/* --- ERROR STATES: WITH VALUES --- */}
                 <Section>
                     <Heading as="h2" id="error-states-with-values">
-                        Error States — With Values
+                        Error States With Values
                     </Heading>
                     <Form autoComplete="off" ariaLabel="Error states filled">
-                        <Form.Fieldset>
-                            <Form.Label for="name">Name</Form.Label>
-                            <Form.Input
-                                name="name"
-                                control={errorFilledControl}
-                                type="text"
-                                placeholder="Enter name…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="email">Email</Form.Label>
-                            <Form.Input
-                                name="email"
-                                control={errorFilledControl}
-                                type="email"
-                                autoComplete="one-time-code"
-                                placeholder="Enter email…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="password">Password</Form.Label>
-                            <Form.Input
-                                name="password"
-                                control={errorFilledControl}
-                                type="password"
-                                autoComplete="one-time-code"
-                                placeholder="Enter password…"
-                                addRevealPasswordIcon
-                                revealPassword={revealPassword}
-                                setRevealPassword={setRevealPassword}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dob">Date of Birth</Form.Label>
-                            <Form.DateInput name="dob" control={errorFilledControl} />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="dobNative">Date (Native)</Form.Label>
-                            <Form.Input name="dobNative" control={errorFilledControl} type="date" />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="bio">Bio</Form.Label>
-                            <Form.TextArea
-                                name="bio"
-                                control={errorFilledControl}
-                                placeholder="Tell us about yourself…"
-                                maxLength={200}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.RadioGroup label="Role" htmlFor="role" error="Admin not allowed">
-                                <Form.RadioButton
-                                    name="role"
-                                    control={errorFilledControl}
-                                    value="admin"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleAdmin">Admin</Form.Label>
-                                <Form.RadioButton
-                                    name="role"
-                                    control={errorFilledControl}
-                                    value="user"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleUser">User</Form.Label>
-                            </Form.RadioGroup>
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Checkbox
-                                name="terms"
-                                control={errorFilledControl}
-                                label="I agree to the terms"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="framework">Framework</Form.Label>
-                            <Form.SearchInput
-                                name="framework"
-                                control={errorFilledControl}
-                                options={frameworkOptions}
-                                placeholder="Select framework"
-                                buttonIcon="arrow"
-                                onSelect={(option) =>
-                                    setErrorFilledValue('framework', option.label)
-                                }
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset>
-                            <Form.Label for="language">Language</Form.Label>
-                            <Form.SearchInput
-                                name="language"
-                                control={errorFilledControl}
-                                options={languageOptions}
-                                placeholder="Search language"
-                                highlightMatch
-                                onSelect={(option) => setErrorFilledValue('language', option.label)}
-                            />
-                        </Form.Fieldset>
+                        <AllFieldsDemo
+                            control={errorFilledControl}
+                            onPick={setErrorFilledValue}
+                            roleError="Admin not allowed"
+                        />
                         <Form.ButtonGroup>
                             <Form.Button variant="secondary">Cancel</Form.Button>
                             <Form.Button type="submit">Submit</Form.Button>
                         </Form.ButtonGroup>
                     </Form>
                 </Section>
-                {/* ─── SUBMIT ERROR MESSAGE ─── */}
+                {/* --- SUBMIT ERROR MESSAGE --- */}
                 <Section>
                     <Heading as="h2" id="submit-error-message">
                         Submit Error Message
@@ -855,10 +1014,10 @@ export const Forms = ({ path }: FormsProps) => {
                     <Code language="tsx" content={FormsCode.SubmitErrorMessage.basic} />
                     <Code language="tsx" content={FormsCode.SubmitErrorMessage.variants} />
                 </Section>
-                {/* ─── DISABLED STATES: EMPTY ─── */}
+                {/* --- DISABLED STATES: EMPTY --- */}
                 <Section>
                     <Heading as="h2" id="disabled-states-empty">
-                        Disabled States — Empty
+                        Disabled States Empty
                     </Heading>
                     <Paragraph>
                         Wrap in a native <CodeText>&lt;fieldset disabled&gt;</CodeText> to disable
@@ -866,102 +1025,11 @@ export const Forms = ({ path }: FormsProps) => {
                         <CodeText>cursor: not-allowed</CodeText>.
                     </Paragraph>
                     <Form autoComplete="off" ariaLabel="Disabled states empty">
-                        <Form.Fieldset disabled>
-                            <Form.Label for="name">Name</Form.Label>
-                            <Form.Input
-                                name="name"
-                                control={disabledControl}
-                                type="text"
-                                placeholder="Enter name…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="email">Email</Form.Label>
-                            <Form.Input
-                                name="email"
-                                control={disabledControl}
-                                type="email"
-                                autoComplete="one-time-code"
-                                placeholder="Enter email…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="password">Password</Form.Label>
-                            <Form.Input
-                                name="password"
-                                control={disabledControl}
-                                type="password"
-                                autoComplete="one-time-code"
-                                placeholder="Enter password…"
-                                addRevealPasswordIcon
-                                revealPassword={revealPassword}
-                                setRevealPassword={setRevealPassword}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="dob">Date of Birth</Form.Label>
-                            <Form.DateInput name="dob" control={disabledControl} />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="dobNative">Date (Native)</Form.Label>
-                            <Form.Input name="dobNative" control={disabledControl} type="date" />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="bio">Bio</Form.Label>
-                            <Form.TextArea
-                                name="bio"
-                                control={disabledControl}
-                                placeholder="Tell us about yourself…"
-                                maxLength={200}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.RadioGroup label="Role" htmlFor="role">
-                                <Form.RadioButton
-                                    name="role"
-                                    control={disabledControl}
-                                    value="admin"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleAdmin">Admin</Form.Label>
-                                <Form.RadioButton
-                                    name="role"
-                                    control={disabledControl}
-                                    value="user"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleUser">User</Form.Label>
-                            </Form.RadioGroup>
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Checkbox
-                                name="terms"
-                                control={disabledControl}
-                                label="I agree to the terms"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="framework">Framework</Form.Label>
-                            <Form.SearchInput
-                                name="framework"
-                                control={disabledControl}
-                                options={frameworkOptions}
-                                placeholder="Select framework"
-                                buttonIcon="arrow"
-                                onSelect={() => undefined}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="language">Language</Form.Label>
-                            <Form.SearchInput
-                                name="language"
-                                control={disabledControl}
-                                options={languageOptions}
-                                placeholder="Search language"
-                                highlightMatch
-                                onSelect={() => undefined}
-                            />
-                        </Form.Fieldset>
+                        <AllFieldsDemo
+                            control={disabledControl}
+                            onPick={() => undefined}
+                            disabled
+                        />
                         <Form.ButtonGroup>
                             <Form.Button variant="secondary" disabled>
                                 Cancel
@@ -971,112 +1039,17 @@ export const Forms = ({ path }: FormsProps) => {
                     </Form>
                     <Code language="tsx" content={FormsCode.DisabledStates.demo} />
                 </Section>
-                {/* ─── DISABLED STATES: WITH VALUES ─── */}
+                {/* --- DISABLED STATES: WITH VALUES --- */}
                 <Section>
                     <Heading as="h2" id="disabled-states-with-values">
-                        Disabled States — With Values
+                        Disabled States With Values
                     </Heading>
                     <Form autoComplete="off" ariaLabel="Disabled states filled">
-                        <Form.Fieldset disabled>
-                            <Form.Label for="name">Name</Form.Label>
-                            <Form.Input
-                                name="name"
-                                control={disabledFilledControl}
-                                type="text"
-                                placeholder="Enter name…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="email">Email</Form.Label>
-                            <Form.Input
-                                name="email"
-                                control={disabledFilledControl}
-                                type="email"
-                                autoComplete="one-time-code"
-                                placeholder="Enter email…"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="password">Password</Form.Label>
-                            <Form.Input
-                                name="password"
-                                control={disabledFilledControl}
-                                type="password"
-                                autoComplete="one-time-code"
-                                placeholder="Enter password…"
-                                addRevealPasswordIcon
-                                revealPassword={revealPassword}
-                                setRevealPassword={setRevealPassword}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="dob">Date of Birth</Form.Label>
-                            <Form.DateInput name="dob" control={disabledFilledControl} />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="dobNative">Date (Native)</Form.Label>
-                            <Form.Input
-                                name="dobNative"
-                                control={disabledFilledControl}
-                                type="date"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="bio">Bio</Form.Label>
-                            <Form.TextArea
-                                name="bio"
-                                control={disabledFilledControl}
-                                placeholder="Tell us about yourself…"
-                                maxLength={200}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.RadioGroup label="Role" htmlFor="role">
-                                <Form.RadioButton
-                                    name="role"
-                                    control={disabledFilledControl}
-                                    value="admin"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleAdmin">Admin</Form.Label>
-                                <Form.RadioButton
-                                    name="role"
-                                    control={disabledFilledControl}
-                                    value="user"
-                                    onChange={() => undefined}
-                                />
-                                <Form.Label for="roleUser">User</Form.Label>
-                            </Form.RadioGroup>
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Checkbox
-                                name="terms"
-                                control={disabledFilledControl}
-                                label="I agree to the terms"
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="framework">Framework</Form.Label>
-                            <Form.SearchInput
-                                name="framework"
-                                control={disabledFilledControl}
-                                options={frameworkOptions}
-                                placeholder="Select framework"
-                                buttonIcon="arrow"
-                                onSelect={() => undefined}
-                            />
-                        </Form.Fieldset>
-                        <Form.Fieldset disabled>
-                            <Form.Label for="language">Language</Form.Label>
-                            <Form.SearchInput
-                                name="language"
-                                control={disabledFilledControl}
-                                options={languageOptions}
-                                placeholder="Search language"
-                                highlightMatch
-                                onSelect={() => undefined}
-                            />
-                        </Form.Fieldset>
+                        <AllFieldsDemo
+                            control={disabledFilledControl}
+                            onPick={() => undefined}
+                            disabled
+                        />
                         <Form.ButtonGroup>
                             <Form.Button variant="secondary" disabled>
                                 Cancel

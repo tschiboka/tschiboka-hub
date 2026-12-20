@@ -13,17 +13,69 @@ export const FormsCode = {
     <Form.Label for="name">Name</Form.Label>
     <Form.Input name="name" control={control} type="text" />
 </Form.Fieldset>`,
+        legend: `<Form.Fieldset label="Users">
+    <Form.Fieldset>
+        <Form.Label for="name">Name</Form.Label>
+        <Form.Input name="name" control={control} type="text" />
+    </Form.Fieldset>
+</Form.Fieldset>`,
         label: `<Form.Label for="email">Email</Form.Label>
 
 {/* With custom styling */}
 <Form.Label for="name" className="custom" style={{ color: 'var(--accent-dark-1)' }}>
     Name
 </Form.Label>`,
+        required: `<Form.Fieldset label="Users">
+    <Form.Fieldset>
+        <Form.Label for="name" required>Name</Form.Label>
+        <Form.Input name="name" control={control} type="text" />
+    </Form.Fieldset>
+    <Form.Fieldset>
+        <Form.NumberIncrement
+            name="maxUsers"
+            control={control}
+            label="Max users"
+            required
+            min={1}
+            max={10000}
+        />
+    </Form.Fieldset>
+</Form.Fieldset>`,
+        info: `<Form ariaLabel="Settings" info="Settings apply to every visitor until saved.">
+    <Form.Fieldset label="Users" info="Who may join the app.">
+        <Form.Fieldset>
+            <Form.Label for="name" info="Shown on the profile.">Name</Form.Label>
+            <Form.Input name="name" control={control} type="text" />
+        </Form.Fieldset>
+        <Form.Fieldset>
+            <Form.NumberIncrement
+                name="maxUsers"
+                control={control}
+                label="Max users"
+                info="Between 1 and 10000."
+                min={1}
+                max={10000}
+            />
+        </Form.Fieldset>
+    </Form.Fieldset>
+</Form>`,
+        separator: `<Form.Fieldset label="Users">
+    <Form.NumberInput name="maxUsers" control={control} label="Max users" min={1} max={10000} />
+</Form.Fieldset>
+<Form.Separator />
+<Form.Fieldset label="Sessions">
+    <Form.Duration
+        name="sessionTokensExpireInMs"
+        control={control}
+        units={['day', 'hour', 'minute']}
+        label="Session token expiry"
+    />
+</Form.Fieldset>`,
     },
     TextInputs: {
         text: `<Form.Fieldset>
     <Form.Label for="name">Name</Form.Label>
-    <Form.Input name="name" control={control} type="text" placeholder="Enter name…" />
+    <Form.Input name="name" control={control} type="text" placeholder="Enter name..." />
 </Form.Fieldset>`,
         email: `<Form.Fieldset>
     <Form.Label for="email">Email</Form.Label>
@@ -48,14 +100,14 @@ export const FormsCode = {
 </Form.Fieldset>`,
         textarea: `<Form.Fieldset>
     <Form.Label for="bio">Bio</Form.Label>
-    <Form.TextArea name="bio" control={control} placeholder="Tell us about yourself…" />
+    <Form.TextArea name="bio" control={control} placeholder="Tell us about yourself..." />
 </Form.Fieldset>`,
         textareaMax: `<Form.Fieldset>
     <Form.Label for="description">Description</Form.Label>
     <Form.TextArea
         name="description"
         control={control}
-        placeholder="Describe the item…"
+        placeholder="Describe the item..."
         maxLength={255}
         rows={5}
     />
@@ -165,7 +217,7 @@ export const FormsCode = {
     Actions: {
         primary: `<Form.Button type="submit">Submit</Form.Button>`,
         secondary: `<Form.Button variant="secondary" onClick={handleCancel}>Cancel</Form.Button>`,
-        disabled: `<Form.Button type="submit" disabled>Submitting…</Form.Button>`,
+        disabled: `<Form.Button type="submit" disabled>Submitting...</Form.Button>`,
         group: `<Form.ButtonGroup>
     <Form.Button variant="secondary" onClick={handleCancel}>Cancel</Form.Button>
     <Form.Button type="submit">Submit</Form.Button>
@@ -222,7 +274,7 @@ export const FormsCode = {
             name="framework"
             control={control}
             options={frameworkOptions}
-            placeholder="Pick one…"
+            placeholder="Pick one..."
             highlightMatch
             onSelect={(opt) => setValue('framework', opt.label)}
         />
@@ -300,5 +352,134 @@ useEffect(() => {
         <Form.Button disabled>Submit</Form.Button>
     </Form.ButtonGroup>
 </Form>`,
+    },
+    NumberOptions: {
+        basic: `<Form.Fieldset>
+    <Controller
+        name="maxUsers"
+        control={control}
+        render={({ field, fieldState }) => (
+            <Form.NumberOptions
+                value={field.value}
+                onChange={field.onChange}
+                options={[1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000]}
+                label="Max users"
+                min={1}
+                max={10000}
+                error={fieldState.error?.message}
+            />
+        )}
+    />
+</Form.Fieldset>`,
+    },
+    NumberInput: {
+        basic: `<Form.Fieldset>
+    <Form.NumberInput
+        name="count"
+        control={control}
+        label="Max users"
+        min={1}
+        max={10000}
+    />
+</Form.Fieldset>`,
+        sizes: `<Form.NumberInput name="count" control={control} label="Small" size="sm" min={0} max={99} />
+<Form.NumberInput name="count" control={control} label="Medium" min={0} max={99} />
+<Form.NumberInput name="count" control={control} label="Large" size="lg" min={0} max={99} />`,
+        disabled: `<Form.Fieldset>
+    <Form.NumberInput
+        name="count"
+        control={disabledControl}
+        label="Disabled"
+        min={0}
+        max={99}
+        disabled
+    />
+</Form.Fieldset>`,
+    },
+    NumberIncrement: {
+        basic: `<Form.Fieldset>
+    <Form.NumberIncrement
+        name="guests"
+        control={control}
+        label="Guests"
+        min={1}
+        max={100}
+    />
+</Form.Fieldset>`,
+        sizes: `<Form.NumberIncrement name="guests" control={control} label="Small" size="sm" min={0} max={99} />
+<Form.NumberIncrement name="guests" control={control} label="Medium" min={0} max={99} />
+<Form.NumberIncrement name="guests" control={control} label="Large" size="lg" min={0} max={99} />`,
+        disabled: `<Form.Fieldset>
+    <Form.NumberIncrement
+        name="guests"
+        control={disabledControl}
+        label="Disabled"
+        min={0}
+        max={99}
+        disabled
+    />
+</Form.Fieldset>`,
+    },
+    Duration: {
+        all: `<Form.Fieldset>
+    <Form.Duration
+        name="duration"
+        control={control}
+        units={['year', 'month', 'week', 'day', 'hour', 'minute', 'second', 'millisecond']}
+        label="All units"
+    />
+</Form.Fieldset>`,
+        token: `<Form.Fieldset>
+    <Form.Duration
+        name="duration"
+        control={control}
+        units={['day', 'hour', 'minute']}
+        label="Token expiry"
+    />
+</Form.Fieldset>`,
+        hourMinute: `<Form.Fieldset>
+    <Form.Duration
+        name="duration"
+        control={control}
+        units={['hour', 'minute']}
+        label="Hour and minute"
+    />
+</Form.Fieldset>`,
+        single: `<Form.Fieldset>
+    <Form.Duration
+        name="duration"
+        control={control}
+        units={['second']}
+        label="Single unit"
+        style={{ maxWidth: '30rem' }}
+    />
+</Form.Fieldset>`,
+        ariaOnly: `<Form.Fieldset>
+    <Form.Duration
+        name="duration"
+        control={control}
+        units={['hour', 'minute']}
+        ariaLabel="Uptime"
+    />
+</Form.Fieldset>`,
+    },
+    FieldArray: {
+        basic: `<Form.Fieldset>
+    <Form.FieldArray
+        name="features"
+        control={control}
+        label="Enabled features"
+        placeholder="feature-name"
+    />
+</Form.Fieldset>`,
+        disabled: `<Form.Fieldset>
+    <Form.FieldArray
+        name="features"
+        control={control}
+        label="Enabled features"
+        placeholder="feature-name"
+        disabled
+    />
+</Form.Fieldset>`,
     },
 }

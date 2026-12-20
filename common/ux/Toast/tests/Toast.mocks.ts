@@ -4,6 +4,11 @@ import type { ToastProps } from '../Toast.types'
 
 const kindLabel = 'SERVER'
 const statusLabel = '500 Internal Server Error'
+const statusPill = '500 - Internal Server Error'
+const badRequestStatus = '400 Bad Request'
+const notFoundStatus = '404 Not Found'
+const notFoundPill = '404 - Not Found'
+const forbiddenStatus = '403 Forbidden'
 const detailText = 'CastError: Cast to ObjectId failed for value "home" at path "_id"'
 const countdownMs = DateTime.Units.Ms.fromSec(30)
 const shortMs = DateTime.Units.Ms.fromSec(3)
@@ -11,6 +16,11 @@ const shortMs = DateTime.Units.Ms.fromSec(3)
 export const ToastMocks = {
     kindLabel,
     statusLabel,
+    statusPill,
+    badRequestStatus,
+    notFoundStatus,
+    notFoundPill,
+    forbiddenStatus,
     detailText,
     countdownLabel: ToastConstants.labels.countdown(DateTime.Units.Ms.toSec(countdownMs)),
     shortMs: shortMs,

@@ -47,6 +47,20 @@ Does not own data or requests (`queries`), persistence (`db`), endpoints
 - Every visual value — colour, font size, z-index, breakpoint — comes from `Const`, never a literal.
 - Feature SCSS uses a feature prefix and is imported by its consumer.
 
+### Form colour tokens
+
+- Form states are named once in [common/ux/index.css](../../../common/ux/index.css) under `/* Form controls */`, with the light-theme values in its `.light` block. A form style reads those tokens, never a palette colour.
+- Surface: `--form-bg`, `--form-bg-active`.
+- Border: `--form-border`, `--form-border-focus`.
+- Text: `--form-text`, `--form-placeholder`, `--form-label-bg`, `--form-label-text`, `--form-label-text-focus`.
+- Actionator (icon or button inside a field): `--form-action`, `--form-action-hover`, `--form-action-disabled` (one accent shade darker, not dimmed).
+- Selection: `--form-selected-bg`, `--form-selected-text`, `--form-selected-border`.
+- Options: `--form-option-text`, `--form-option-text-muted`, `--form-option-text-strong`, `--form-option-text-hover`, `--form-option-bg-hover`.
+- Lists: `--form-list-bg`, `--form-list-border`, `--form-list-shadow`.
+- Focus and error: `--form-focus-ring`, `--form-error-text`, `--form-error-border`, `--form-error-bg-hover`.
+- Disabled goes greyscale, never flat: `--form-disabled-bg`, `--form-disabled-border`, `--form-disabled-text` are the fills, edges and text, while `--form-disabled-opacity` dims what stays coloured. Each button variant keeps its own shape (filled, outlined, text-only) in the greyscale.
+- Messages read `--form-message-text`. A new state gets a token in the same place, not a colour at the call site.
+
 ### Context
 
 - Put context at the smallest required scope: app, feature or component.

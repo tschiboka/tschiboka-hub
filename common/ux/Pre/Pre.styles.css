@@ -1,0 +1,63 @@
+.Pre {
+    margin: 0;
+    border-radius: var(--radius-sm);
+    background-color: var(--black-1);
+    color: var(--white-4);
+    font-family: 'Fira', monospace;
+    overflow: auto;
+    scrollbar-color: var(--form-action) var(--black-1);
+    scrollbar-width: thin;
+}
+
+.Pre pre,
+.Pre code,
+.Pre span {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.Pre pre,
+.Pre code {
+    margin: 0;
+}
+
+.Pre code {
+    overflow-wrap: anywhere;
+}
+
+.Pre::-webkit-scrollbar,
+.Pre pre::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+}
+
+.Pre::-webkit-scrollbar-thumb,
+.Pre pre::-webkit-scrollbar-thumb {
+    background: var(--form-action);
+}
+
+.Pre::-webkit-scrollbar-thumb:hover,
+.Pre pre::-webkit-scrollbar-thumb:hover {
+    background: var(--form-action-hover);
+}
+
+.Pre--xs {
+    font-size: var(--font-2xs);
+}
+
+.Pre--sm {
+    font-size: var(--font-xs);
+}
+
+.Pre--md {
+    font-size: var(--font-sm);
+}
+
+.Pre--lg {
+    font-size: var(--font-md);
+}
+
+.Pre--plain {
+    padding: var(--space-8);
+    border: 1px solid var(--black-3);
+}

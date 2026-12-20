@@ -12,6 +12,7 @@ export const NotificationContext = ContextBuilder.CreateContext<NotificationCont
         notifications: [],
         notify: Functions.noop,
         dismiss: Functions.noop,
+        dismissAll: Functions.noop,
         toggle: Functions.noop,
         pause: Functions.noop,
         resume: Functions.noop,

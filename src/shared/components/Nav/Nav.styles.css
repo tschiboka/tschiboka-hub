@@ -9,6 +9,7 @@
     justify-content: space-between;
     align-items: center;
     background-color: var(--black-1);
+    box-shadow: var(--shadow-light);
     overflow: hidden;
     user-select: none;
 }

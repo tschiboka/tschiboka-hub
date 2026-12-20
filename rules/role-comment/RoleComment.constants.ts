@@ -235,6 +235,7 @@ export const RoleComments: Dictionary<CommentRule> = {
         placement: 'members',
     },
     styles: { says: 'the style set it defines', optional: true, kind: 'jsdoc', placement: 'role' },
+    theme: { says: 'the colour map it defines', optional: true, kind: 'jsdoc', placement: 'role' },
     transformers: {
         says: 'the shape it maps from, and to',
         optional: false,

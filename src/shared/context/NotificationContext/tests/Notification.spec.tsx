@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { Test } from '@common-ux/Test'
+import { ToastConstants } from '@common-ux'
+import { Accessor, Test } from '@common-ux/Test'
 import { NotificationMocks } from './Notification.mocks'
 import { NotificationTestUtils } from './Notification.spec.utils'
 
@@ -82,6 +83,68 @@ describe('NotificationProvider', () => {
         run(() => vi.advanceTimersByTime(NotificationMocks.shortMs))
 
         expect(countToasts()).toBe(0)
+    })
+
+    it('should open a collapsed detail from its action', async () => {
+        const queue = renderNotifications()
+
+        run(() =>
+            queue.current.notify({
+                ...NotificationMocks.error,
+                detail: NotificationMocks.errorDetail,
+                isExpanded: false,
+            }),
+        )
+        await Test.Toast(NotificationMocks.error.title).Do.expand()
+
+        expect(Test.Toast(NotificationMocks.error.title).Get.detail()).toBe(
+            NotificationMocks.errorDetail,
+        )
+    })
+
+    it('should close an open detail from its action', async () => {
+        const queue = renderNotifications()
+
+        run(() =>
+            queue.current.notify({
+                ...NotificationMocks.error,
+                detail: NotificationMocks.errorDetail,
+                isExpanded: true,
+            }),
+        )
+        await Test.Toast(NotificationMocks.error.title).Do.collapse()
+
+        expect(Test.Toast(NotificationMocks.error.title).Get.detail()).toBeNull()
+    })
+
+    it('should add no action to a toast without a detail', () => {
+        const { current } = renderNotifications()
+
+        run(() => current.notify(NotificationMocks.error))
+
+        expect(Test.Toast(NotificationMocks.error.title).Has.toggleLabel()).toBe(false)
+    })
+
+    it('should clear every toast from the clear-all control', async () => {
+        const queue = renderNotifications()
+
+        run(() => queue.current.notify(NotificationMocks.error))
+        run(() => queue.current.notify(NotificationMocks.errorSecond))
+        await Accessor.user.click(
+            Accessor.screen.getByRole('button', { name: ToastConstants.labels.clearAll }),
+        )
+
+        expect(countToasts()).toBe(0)
+    })
+
+    it('should offer no clear-all control while one toast stands', () => {
+        const { current } = renderNotifications()
+
+        run(() => current.notify(NotificationMocks.error))
+
+        expect(
+            Accessor.screen.queryByRole('button', { name: ToastConstants.labels.clearAll }),
+        ).toBeNull()
     })
 
     it('should clear the toast on Escape', async () => {

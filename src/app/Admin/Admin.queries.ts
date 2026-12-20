@@ -1,8 +1,14 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Query } from '@common-utils'
 import { Session } from '@shared-context'
 import type { AxiosError, AxiosResponse } from 'axios'
-import type { PostBackfillResponse, PostDailyBreakdownResponse } from '@api/app'
+import type {
+    GetSettingsResponse,
+    PostBackfillResponse,
+    PostDailyBreakdownResponse,
+    PostSettingsPayload,
+    PostSettingsResponse,
+} from '@api/app'
 import type { ErrorResponse } from '@common-utils'
 import type { UsePost } from './Admin.types'
 
@@ -48,11 +54,52 @@ const useBackfill = ({ onSuccess, onError }: UsePost<PostBackfillResponse> = {})
     })
 }
 
+/**
+ * The live settings: what the form fills itself from.
+ *
+ * @returns the query that fetches them.
+ */
+const useSettingsGet = () =>
+    useQuery<GetSettingsResponse, AxiosError<ErrorResponse>>({
+        ...Query.FeatureQuery()
+            .path('Settings')
+            .build()
+            .Get<GetSettingsResponse>(Query.QueryKey.AppSettings.build()),
+    })
+
+/**
+ * Saves the settings: creates them when none exist, updates them otherwise.
+ *
+ * @param props - the callbacks the post reports through.
+ * @returns the mutation that sends them.
+ */
+const useSettingsPost = ({ onSuccess, onError }: UsePost<PostSettingsResponse> = {}) => {
+    const token = Session.useContext().session?.token
+
+    return useMutation<
+        AxiosResponse<PostSettingsResponse>,
+        AxiosError<ErrorResponse>,
+        PostSettingsPayload
+    >({
+        mutationFn: (payload) =>
+            new Query.RequestBuilder('Settings')
+                .withAuthToken(token)
+                .build()
+                .post<PostSettingsResponse>(payload),
+        onSuccess,
+        onError,
+    })
+}
+
 export const AdminQueries = {
     DailyBreakdown: {
         usePost: useDailyBreakdown,
     },
     Backfill: {
         usePost: useBackfill,
+    },
+    Settings: {
+        useGet: useSettingsGet,
+        usePost: useSettingsPost,
     },
 }

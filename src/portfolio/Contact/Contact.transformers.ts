@@ -8,11 +8,13 @@ import type { ContactFormData } from './Contact.types'
  *
  * @param data - the form's values.
  */
-const Post = (data: ContactFormData): PostMessagePayload => ({
+const toPost = (data: ContactFormData): PostMessagePayload => ({
     name: data.name,
     email: data.email.toLowerCase(),
     phone: data.phone.replace(Regexp.NonDigit, '') || undefined,
     message: data.message,
 })
 
-export const ContactTransformers = Transformer.Client<ContactFormData, PostMessagePayload>({ Post })
+export const ContactTransformers = Transformer.Create({
+    Request: { toPost },
+})

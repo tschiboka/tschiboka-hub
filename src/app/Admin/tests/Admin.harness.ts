@@ -35,6 +35,7 @@ export class AdminHarness extends Harness {
     override get Elements() {
         return {
             heading: { role: 'heading', name: 'Admin' },
+            settings: { via: () => Test.Section('App Settings') },
             dailyBreakdown: { via: () => Test.Section('Portfolio and API Daily Breakdown') },
             dailyBreakdownButton: { role: 'button', name: 'Action Daily Breakdown' },
             sendingButton: { role: 'button', name: 'Sending...' },

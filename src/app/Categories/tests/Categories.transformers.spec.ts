@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { CategoriesTestUtils } from './Categories.spec.utils'
 import { CategoriesTransformers } from '../Categories.transformers'
 
-describe('CategoriesTransformers.fromApi', () => {
+describe('CategoriesTransformers.View', () => {
     it('should map each category to a SearchInputOption', () => {
-        const result = CategoriesTransformers.fromApi([CategoriesTestUtils.categoryStub()])
+        const result = CategoriesTransformers.View.toOptions([CategoriesTestUtils.categoryStub()])
         expect(result).toHaveLength(1)
         expect(result[0]).toMatchObject({
             label: 'Work',
@@ -15,7 +15,7 @@ describe('CategoriesTransformers.fromApi', () => {
     })
 
     it('should handle multiple categories', () => {
-        const result = CategoriesTransformers.fromApi([
+        const result = CategoriesTransformers.View.toOptions([
             CategoriesTestUtils.categoryStub({ _id: 'a', name: 'Work' }),
             CategoriesTestUtils.categoryStub({
                 _id: 'b',
@@ -30,5 +30,5 @@ describe('CategoriesTransformers.fromApi', () => {
     })
 
     it('should return an empty array for no categories', () =>
-        expect(CategoriesTransformers.fromApi([])).toEqual([]))
+        expect(CategoriesTransformers.View.toOptions([])).toEqual([]))
 })

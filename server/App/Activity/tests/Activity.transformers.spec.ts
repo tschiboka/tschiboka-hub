@@ -12,19 +12,19 @@ describe('ActivityTransformers', () => {
     describe('visit', () =>
         it('should map a visit to a feed row with no details', () => {
             const doc = new VisitModel(ActivityMocks.visit.build())
-            const row = ActivityTransformers.toVisitEvent(doc)
+            const row = ActivityTransformers.Resource.toVisitEvent(doc)
 
             expect(row.id).toBe(String(doc._id))
             expect(row.path).toBe('/blog')
             expect(row.type).toBe('visit')
             expect(new Date(row.datetime).getTime()).toBe(dates.base.getTime())
-            expect(row.details).toBeUndefined()
+            expect(row).not.toHaveProperty('details')
         }))
 
     describe('like', () =>
         it('should map a like to a feed row dated by its own column', () => {
             const doc = new LikeModel(ActivityMocks.like.build())
-            const row = ActivityTransformers.toLikeEvent(doc)
+            const row = ActivityTransformers.Resource.toLikeEvent(doc)
 
             expect(row.path).toBe('/projects')
             expect(row.type).toBe('like')
@@ -34,7 +34,7 @@ describe('ActivityTransformers', () => {
     describe('message', () =>
         it('should carry the message payload as details', () => {
             const doc = new MessageModel(ActivityMocks.message.build())
-            const row = ActivityTransformers.toMessageEvent(doc)
+            const row = ActivityTransformers.Resource.toMessageEvent(doc)
             const { details } = row
 
             expect(row.path).toBe(`message/${String(doc._id)}`)
@@ -47,7 +47,7 @@ describe('ActivityTransformers', () => {
     describe('error', () =>
         it('should name the row after the failing call', () => {
             const doc = new LogModel(ActivityMocks.log.build())
-            const row = ActivityTransformers.toErrorEvent(doc)
+            const row = ActivityTransformers.Resource.toErrorEvent(doc)
             const { details } = row
 
             expect(row.path).toBe(`error/${String(doc.name)}`)
@@ -58,7 +58,7 @@ describe('ActivityTransformers', () => {
     describe('error fallback', () =>
         it('should name an unnamed log unknown', () => {
             const doc = new LogModel(ActivityMocks.log.modify({ name: undefined }).build())
-            const row = ActivityTransformers.toErrorEvent(doc)
+            const row = ActivityTransformers.Resource.toErrorEvent(doc)
 
             expect(row.path).toBe('error/unknown')
             expect(row.details.name).toBe('unknown')

@@ -1,7 +1,8 @@
-import { Server, ApiMessage } from '@common-utils'
+import { Server, isDefined } from '@common-utils'
 import { SettingsRepository } from './Settings.repository'
 import { SettingsSchema } from './Settings.schema'
 import { SettingsDefaults } from './Settings.defaults'
+import { UsersRepository } from '../Users'
 import type { SettingsInput, ISetting } from './Settings.types'
 
 /** Business logic for settings - persistence via the repository, validation via the schema. */
@@ -29,17 +30,31 @@ export const SettingsService = {
             throw error
         }
     },
-    /** Creates the app's settings if none exist. */
-    create: async (input: SettingsInput): Promise<ISetting> => {
+    /** Creates the app's settings, or updates them when they already exist. */
+    upsert: async (input: SettingsInput): Promise<{ settings: ISetting; created: boolean }> => {
         const result = SettingsSchema.validate(input)
-        const existing = await SettingsRepository.findOne()
-        if (existing) throw Server.ApiResponder.conflict(ApiMessage.exists('settings'))
-
         if (result.error) throw Server.ApiResponder.badRequest(result.error)
+
+        const { maxUsers } = result.value
+        if (isDefined(maxUsers)) {
+            const userCount = await UsersRepository.count()
+            if (maxUsers < userCount)
+                throw Server.ApiResponder.badRequest(
+                    `Cannot set below the ${userCount} users already registered`,
+                )
+        }
+
+        const existing = await SettingsRepository.findOne()
+        if (existing) {
+            existing.set(result.value)
+            await SettingsRepository.save(existing)
+
+            return { settings: existing, created: false }
+        }
 
         const settings = SettingsRepository.create(result.value)
         await SettingsRepository.save(settings)
 
-        return settings
+        return { settings, created: true }
     },
 }

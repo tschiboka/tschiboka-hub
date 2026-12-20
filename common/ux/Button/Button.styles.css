@@ -34,13 +34,6 @@ a.btn.secondary:visited {
     box-shadow: var(--btn-shadow-active);
 }
 
-.btn:disabled {
-    border: var(--space-2) solid var(--black-3);
-    background-color: var(--accent-dark-3);
-    color: var(--accent-dark-5);
-    cursor: not-allowed;
-}
-
 .btn.secondary {
     background-color: var(--black-x);
     border: var(--space-2) solid var(--accent-dark-5);
@@ -80,4 +73,32 @@ a.btn.secondary:visited {
     padding: var(--space-2) var(--space-8);
     font-size: var(--font-xxs);
     color: var(--error);
+}
+
+/* Disabled - after the variants, so each keeps its own shape in greyscale */
+.btn:disabled {
+    background-color: var(--form-disabled-bg);
+    border-color: var(--form-disabled-border);
+    color: var(--form-action-disabled);
+    cursor: not-allowed;
+}
+
+.btn.secondary:disabled {
+    background-color: var(--form-bg);
+    border-color: var(--form-disabled-border);
+    color: var(--form-action-disabled);
+    cursor: not-allowed;
+}
+
+.btn.tertiary:disabled {
+    background-color: transparent;
+    color: var(--form-action-disabled);
+    cursor: not-allowed;
+}
+
+.btn.btn--xs:disabled {
+    background-color: var(--form-disabled-bg);
+    border-color: var(--form-disabled-border);
+    color: var(--form-action-disabled);
+    cursor: not-allowed;
 }

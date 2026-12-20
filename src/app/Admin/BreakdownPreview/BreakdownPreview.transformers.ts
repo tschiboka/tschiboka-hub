@@ -1,4 +1,5 @@
 /* eslint-disable standards/matching-spec -- TODO [0011] check the convention */
+import { Transformer } from '@common-utils'
 import type { BreakdownRow, SectionData } from './BreakdownPreview.types'
 
 /**
@@ -16,4 +17,6 @@ const toRows = ({ today, total }: SectionData): BreakdownRow[] =>
         total: total.find((candidate) => candidate.path === path)?.count ?? 0,
     }))
 
-export const BreakdownPreviewTransformers = { toRows }
+export const BreakdownPreviewTransformers = Transformer.Create({
+    View: { toRows },
+})

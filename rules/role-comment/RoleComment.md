@@ -72,6 +72,7 @@ it takes, where it sits, and the tags a `jsdoc` must carry.
 | `states`                  | the states and their transitions             | no       | jsdoc  | role      | `@param`, `@returns` |
 | `storage`                 | the keys and shape it persists               | no       | jsdoc  | members   | `@param`, `@returns` |
 | `styles`                  | the style set it defines                     | yes      | jsdoc  | role      | `@param`, `@returns` |
+| `theme`                   | the colour map it defines                    | yes      | jsdoc  | role      | `@param`, `@returns` |
 | `transformers`            | the shape it maps from, and to               | no       | jsdoc  | members   | `@param`, `@returns` |
 | `types`                   | — each type documents itself                 | exempt   | none   | none      | —                    |
 | `utils`                   | what each helper is for                      | no       | jsdoc  | members   | `@param`, `@returns` |

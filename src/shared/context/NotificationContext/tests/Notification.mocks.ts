@@ -11,6 +11,7 @@ export const NotificationMocks = {
     longMs,
     errorMs,
     oneSecondMs: DateTime.Units.Ms.fromSec(1),
+    errorDetail: 'CastError: Cast to ObjectId failed for value "home" at path "_id"',
     error: {
         variant: 'error',
         title: 'Something went wrong',
@@ -38,7 +39,14 @@ export const NotificationMocks = {
         title: 'Settings saved',
         message: 'PUT /api/settings completed',
     } as NotificationDraft,
-    raisedKinds: ['unauthorized', 'forbidden', 'network', 'server', 'other'] as ApiFailure[],
+    raisedKinds: [
+        'unauthorized',
+        'forbidden',
+        'invalid',
+        'network',
+        'server',
+        'other',
+    ] as ApiFailure[],
     serverFailure: {
         kind: 'server',
         status: '500 Internal Server Error',
@@ -50,5 +58,17 @@ export const NotificationMocks = {
         title: 'The sandbox refused',
         detail: 'CastError: Cast to ObjectId failed',
         data: { case: 'server' },
+    } as ApiFailureEvent,
+    invalidFailure: {
+        kind: 'invalid',
+        status: '400 Bad Request',
+        title: 'Invalid request',
+        message: 'request/body/maxUsers must be less than or equal to 10000',
+        data: { errors: [{ path: 'maxUsers', message: 'must be less than or equal to 10000' }] },
+    } as ApiFailureEvent,
+    notFoundFailure: {
+        kind: 'other',
+        status: '404 Not Found',
+        message: 'Settings not found',
     } as ApiFailureEvent,
 }

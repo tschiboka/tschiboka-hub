@@ -170,3 +170,10 @@
         grid-template-columns: repeat(12, 1fr);
     }
 }
+
+/* Item spans, applied from md up so a one-column mobile grid is never forced wider. */
+@media (min-width: 768px) {
+    .grid-span-md-2 {
+        grid-column: span 2;
+    }
+}

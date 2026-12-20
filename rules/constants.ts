@@ -59,6 +59,7 @@ export const RoleExportTokenMap: Dictionary<string> = {
     states: 'States',
     storage: 'Storage',
     styles: 'Styles',
+    theme: 'Theme',
     transformers: 'Transformers',
     utils: 'Utils',
 }

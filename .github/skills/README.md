@@ -58,6 +58,7 @@ before touching the file.
 | ----------------------------- | ---- | --------------------------------- |
 | `Feature.tsx`                 | FE   | `ui`                              |
 | `Feature.styles.ts` / `.scss` | FE   | `ui`                              |
+| `Feature.theme.ts`            | FE   | `ui`                              |
 | `Feature.context.ts`          | FE   | `ui`                              |
 | `Feature.provider.tsx`        | FE   | `ui`                              |
 | `Feature.selectors.ts`        | FE   | `ui`                              |
